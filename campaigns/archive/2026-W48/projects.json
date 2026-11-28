@@ -7,7 +7,7 @@
     },
     "repo": "orwa-mahmoud/nightshift",
     "review_limit": 3,
-    "stars": 534,
+    "stars": 536,
     "tasks": [
       {
         "check_requirements": [],
@@ -36,7 +36,7 @@
           "Shell"
         ],
         "stack_source": "repository only",
-        "stars": 534,
+        "stars": 536,
         "submission_requirements": [],
         "title": "Evidence kinds: how would you show the night's work is right?",
         "unknown": [
@@ -71,7 +71,7 @@
           "Shell"
         ],
         "stack_source": "repository only",
-        "stars": 534,
+        "stars": 536,
         "submission_requirements": [],
         "title": "Receipts: what did the night leave behind?",
         "unknown": [
@@ -95,9 +95,9 @@
   },
   {
     "recent_approval": {
-      "pr": "https://github.com/oras-project/oras-go/pull/1803",
-      "review": "https://github.com/oras-project/oras-go/pull/1803#pullrequestreview-6094156089",
-      "submitted_at": "2026-11-27T23:07:18Z"
+      "pr": "https://github.com/oras-project/oras-go/pull/1804",
+      "review": "https://github.com/oras-project/oras-go/pull/1804#pullrequestreview-6098099674",
+      "submitted_at": "2026-11-28T13:42:52Z"
     },
     "repo": "oras-project/oras-go",
     "review_limit": 3,
@@ -180,19 +180,19 @@
           "Confirm AI and attribution policy, current ownership and actual scope.",
           "No check detected. Inspect CI or document the manual acceptance check."
         ],
-        "updated": "2026-11-26T15:36:56Z",
+        "updated": "2026-11-28T13:39:33Z",
         "url": "https://github.com/oras-project/oras-go/issues/1797"
       }
     ],
     "track": "general",
     "window": {
       "complete": true,
-      "decisions": 39,
+      "decisions": 40,
       "decisions_complete": true,
       "limit": 3,
       "open": [
         "https://github.com/oras-project/oras-go/pull/1802",
-        "https://github.com/oras-project/oras-go/pull/1804"
+        "https://github.com/oras-project/oras-go/pull/1806"
       ],
       "open_complete": true
     }
