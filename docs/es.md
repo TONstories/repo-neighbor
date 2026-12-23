@@ -42,6 +42,10 @@ python3 skills/repo-neighbor/scripts/quota.py find --language Python --limit 3
 
 Añade `--repo propietario/proyecto` para limitar la búsqueda o `--json` para obtener datos estructurados.
 
+La selección exige 100 estrellas o más, una aprobación de un mantenedor en las últimas 72 horas y participación documentada de Codex o Claude Code. Se priorizan los cambios aceptados y se enlaza la evidencia. Una mención en el texto de una incidencia no basta.
+
+La [ventana de reinicio](reset-window.md) comienza 12 horas antes del reinicio semanal y exige más de un 5 % disponible en cada periodo conocido. Cada voluntario decide si usa su suscripción. El [modo personal](personal-worker.md) revisa primero sus PR abiertos y usa un proveedor configurado por separado.
+
 ## Elige tu agente
 
 [Codex](../agents/codex.md) · [Claude Code](../agents/claude.md) · [Gemini CLI](../agents/gemini.md) · [Cursor](../agents/cursor.md) · [GitHub Copilot](../agents/copilot.md)

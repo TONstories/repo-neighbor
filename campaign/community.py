@@ -94,7 +94,7 @@ def command(title, user, at, ledger, repo_lookup, issue_number=None, *, body="",
         if canonical in ballot["nominees"]:
             return "Already nominated."
         if project_check and not project_check(canonical, meta):
-            return "The repository needs at least 100 GitHub stars and a verified PR approval in the last 72 hours."
+            return "Requires 100 GitHub stars, a verified PR approval in the last 72 hours and Codex or Claude Code participation."
         proposal = {}
         if verb == "propose":
             expected = ("Product", "Roadmap", "Weekly outcome", "Work packages", "Review and rules", "Review capacity", "Permission")

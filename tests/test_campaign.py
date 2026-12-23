@@ -16,6 +16,7 @@ ISSUE = "https://github.com/fixture/kit/issues/7"
 PR = "https://github.com/fixture/kit/pull/8"
 META = dict(
     stargazerCount=100,
+    participation=[dict(agent="Codex", role="author", accepted=True, url="https://github.com/fixture/kit/commit/abc")],
     licenseInfo={"spdxId": "MIT"},
     primaryLanguage={"name": "Rust"},
     pushedAt="2026-11-19",

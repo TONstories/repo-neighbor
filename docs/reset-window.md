@@ -1,5 +1,7 @@
 # Use spare Codex time before reset
 
+This volunteer flow can use your included Codex quota. It is separate from the [personal worker](personal-worker.md). Defaults for the weekly check are 12 hours and strictly more than 5% remaining in each reported window.
+
 **Русский.** Участник сам включает наблюдение для одной выбранной задачи. Пока терминал открыт, Repo Neighbor спрашивает локальный Codex CLI о времени сброса и остатке доступной подписки. В выбранном окне он может один раз запустить Codex и сохранить черновик документации. Режим подходит для самостоятельной работы с публичной задачей. Для командной кампании сначала забронируйте ее на доске.
 
 **English.** Check the included Codex allowance, then optionally arm a foreground watch for one public documentation issue. It produces a local draft for human review. For a campaign task, reserve it first.
@@ -9,13 +11,13 @@
 Из корня скачанного репозитория проверьте состояние без вызова модели:
 
 ```sh
-python3 skills/repo-neighbor/scripts/reset_window.py check --period weekly --before-hours 10 --reserve-percent 5
+python3 skills/repo-neighbor/scripts/reset_window.py check --period weekly --before-hours 12 --reserve-percent 5
 ```
 
 Для запуска сначала отключите платный перерасход у провайдера. Выберите свободную задачу по документации. Подставьте ее URL вместо примера:
 
 ```sh
-python3 skills/repo-neighbor/scripts/reset_window.py watch --period weekly --before-hours 10 --reserve-percent 5 --minutes 45 --included-only --issue https://github.com/OWNER/PROJECT/issues/123
+python3 skills/repo-neighbor/scripts/reset_window.py watch --period weekly --before-hours 12 --reserve-percent 5 --minutes 45 --included-only --issue https://github.com/OWNER/PROJECT/issues/123
 ```
 
 | Status | Что происходит |

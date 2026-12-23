@@ -21,7 +21,7 @@ rn submit https://github.com/OWNER/PROJECT/issues/123 https://github.com/OWNER/P
 
 ## How a week works
 
-For selection and new reservations, a project needs at least 100 GitHub stars and a verified maintainer approval on an open or merged PR in the past 72 hours. The current board drops projects that no longer qualify and fills available places from the eligible pool. Existing reservations and tracked PRs retain their original history. [Selection and roadmap](../docs/roadmap.md)
+For selection and new reservations, a project needs at least 100 GitHub stars, a verified maintainer approval on an open or merged PR in the past 72 hours and public Codex or Claude Code authorship or contribution evidence. The current board drops projects that no longer qualify and fills available places from the eligible pool. Existing reservations and tracked PRs retain their original history. [Selection and roadmap](../docs/roadmap.md)
 
 Weekly `discovery_seeds` in [the editor file](editor.json) extend the GitHub search. Seeded projects go through the same eligibility, workload and review checks as search results. Seeds carry no voting weight.
 
@@ -75,3 +75,20 @@ GitHub-пользователь, который влил PR, или владел
 
 **EN** — After merge, the merger or personal repository owner can submit `rn feedback PR_URL` with `solved|partial|unresolved saved_minutes review_minutes`. A newer report replaces the previous one.
 **ES** — Despues de integrar el PR, quien lo integro o el propietario del repositorio personal puede enviar `rn feedback PR_URL` con el resultado y dos cifras en minutos (trabajo ahorrado y revision).
+
+## Coordinated pilot
+
+Only a maintainer's explicit agreement, a bounded scope and a named reviewer qualify a partner. Add the exact public comment URL and a short verbatim acceptance quote to [pilot.json](pilot.json) after reviewing the whole discussion. Remove withdrawn consent from the active roster. The report checks the public author, role, timestamp and cited words. A vote, nomination or merged PR alone never enrolls a project.
+
+For a joint session, add `pilot_repo` and the GitHub login in `volunteer` to the existing session record in the private supplement. Keep its unique ID, source, start and finish times, issue, outcome, reason and optional PR. Start only after both agreements. At ten sessions review capacity and outcomes before another cohort. Leave the pilot fields out of independent contributions.
+
+```sh
+python3 campaign/journey.py --live --partners campaigns/pilot.json \
+  --as-of "$(date -u +%FT%TZ)" --supplement "$SUPPLEMENT" --save-snapshot "$SNAPSHOT"
+```
+
+Use `--snapshot "$SNAPSHOT"` in place of both live options to replay the same observation. Include the original timestamp. The report separates all verified submissions, the coordinated cohort and the six-month goal. Empty denominators remain unknown. If the shared desk is offline, wait for the receipt before starting. The board can refresh while claim changes remain queued.
+
+**RU** Для совместного пилота нужны два явных согласия с объемом работы и ответственным за ревью. Первые десять сессий учитываются отдельно. При сбое общей очереди дождитесь подтверждения брони.
+
+**ES** El piloto requiere el consentimiento de dos proyectos, un alcance y un responsable de revisión. Se registran por separado las primeras diez sesiones. Si falla la cola compartida, espera la confirmación de la reserva.

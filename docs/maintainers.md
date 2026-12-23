@@ -2,7 +2,7 @@
 
 [Подать заявку / Submit a proposal / Enviar propuesta](https://github.com/TONstories/repo-neighbor/issues/new?template=maintainer-proposal.yml) · [Голосование](../campaigns/reports/README.md)
 
-Для отбора нужно от 100 звезд GitHub и хотя бы один PR с явным аппрувом сопровождающего за последние 72 часа. · At least 100 GitHub stars and a verified maintainer approval in the last 72 hours are required. · Se requieren al menos 100 estrellas en GitHub y una aprobación verificada de un mantenedor en las últimas 72 horas.
+Для отбора нужно от 100 звезд GitHub и хотя бы один PR с явным аппрувом сопровождающего за последние 72 часа, а также подтвержденное участие Codex или Claude Code. · Selection requires at least 100 GitHub stars, a verified maintainer approval in the last 72 hours and evidence of Codex or Claude Code participation. · Se requieren al menos 100 estrellas en GitHub, una aprobación verificada de un mantenedor en las últimas 72 horas y participación comprobable de Codex o Claude Code.
 
 ## Русский
 
