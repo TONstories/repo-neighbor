@@ -402,6 +402,152 @@
         "walidboulanouar/freefall": "Issue search incomplete",
         "wasp-lang/open-saas": "Issue search incomplete"
       }
+    },
+    {
+      "ballot": {
+        "nominees": {},
+        "votes": {}
+      },
+      "discovery": {
+        "aeneasverif/aeneas": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "aome510/spotify-player": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "global": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample",
+            "search_result_limit"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "goauthentik/authentik": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "helalaou/aerotizen": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "heygen-com/hyperframes": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "juliareach/lazysets.jl": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "largemodgames/spotatui": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "nota-daw/nota": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "nvidia/garak": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "pereq-dev/hax": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "stablyai/orca": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "walidboulanouar/freefall": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "wasp-lang/open-saas": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "zitadel/zitadel": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        }
+      },
+      "history": {
+        "defensive-security": 0,
+        "fun": 492,
+        "general": 470,
+        "public-good": 0,
+        "science": 0
+      },
+      "limit": 3,
+      "pool": [],
+      "reasons": [],
+      "replacement": false,
+      "selected": [],
+      "skipped": {
+        "aeneasverif/aeneas": "Issue search incomplete",
+        "aome510/spotify-player": "No eligible issues",
+        "goauthentik/authentik": "No eligible issues",
+        "helalaou/aerotizen": "No review capacity",
+        "heygen-com/hyperframes": "No eligible issues",
+        "juliareach/lazysets.jl": "No eligible issues",
+        "largemodgames/spotatui": "Issue search incomplete",
+        "nota-daw/nota": "No eligible issues",
+        "nvidia/garak": "Insufficient independent tasks",
+        "pereq-dev/hax": "Issue search incomplete",
+        "stablyai/orca": "No eligible issues",
+        "walidboulanouar/freefall": "Issue search incomplete",
+        "wasp-lang/open-saas": "Issue search incomplete",
+        "zitadel/zitadel": "Insufficient independent tasks"
+      }
     }
   ],
   "shares": {
