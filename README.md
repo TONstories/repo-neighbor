@@ -14,6 +14,8 @@ Have an hour left on your AI plan? Give your coding agent one open-source issue.
 
 ## Find your first issue
 
+Among projects with the same contribution signals, a verified [Trendshift](https://trendshift.io/) listing improves priority. Missing listings are neutral. Stars, recent approval and documented participation are still required.
+
 Participation includes GitHub's **with ChatGPT Codex Connector** badge on a PR or on a project participant's issue or comment. The finder verifies [the app metadata](docs/personal-worker.md#how-a-candidate-becomes-a-pull-request) and links to the original event.
 
 With Python 3.8+ and an authenticated GitHub CLI, run this from your terminal:

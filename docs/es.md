@@ -48,6 +48,8 @@ La [ventana de reinicio](reset-window.md) comienza 12 horas antes del reinicio s
 
 ## Elige tu agente
 
+En igualdad de participación verificada se da prioridad a los proyectos que figuran en [Trendshift](https://trendshift.io/). La ausencia de una ficha es neutral. Siguen vigentes los requisitos de estrellas, aprobación y participación.
+
 La insignia de GitHub «with ChatGPT Codex Connector» también cuenta en un PR o en una incidencia o comentario de un participante del proyecto. Se [verifica la aplicación](personal-worker.md#how-a-candidate-becomes-a-pull-request) mediante los datos de GitHub. Un comentario acredita participación. Solo un PR integrado acredita un cambio aceptado.
 
 [Codex](../agents/codex.md) · [Claude Code](../agents/claude.md) · [Gemini CLI](../agents/gemini.md) · [Cursor](../agents/cursor.md) · [GitHub Copilot](../agents/copilot.md)

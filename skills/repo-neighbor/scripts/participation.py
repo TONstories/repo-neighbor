@@ -101,8 +101,12 @@ def rank(proofs):
     return (2 if any(p["accepted"] for p in proofs) else 0) + len({p["agent"] for p in proofs})
 
 
+def preference(item):
+    return -rank(item.get("participation", ())), -int(bool(item.get("trendshift")))
+
+
 def priority(item):
-    return (-rank(item.get("participation", ())), -item["score"], item["url"])
+    return (*preference(item), -item["score"], item["url"])
 
 
 def describe(proofs):

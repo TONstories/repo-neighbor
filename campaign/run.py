@@ -18,6 +18,7 @@ sys.path.insert(
     0, str(Path(__file__).resolve().parents[1] / "skills/repo-neighbor/scripts")
 )
 import participation
+import trendshift
 from finder import (
     ApprovalCoverageIncomplete,
     DEFAULT_BOARD_REVIEW_LIMIT,
@@ -155,6 +156,13 @@ def select(now, editor, existing, claims):
                 add(node["nameWithOwner"])
         for row in search(None, 150):
             by_repo.setdefault(row["repo"].lower(), []).append(row)
+        if editor.get("expand"):
+            # A global sample often contains just one invitation per repository.
+            singletons = [name for name, items in by_repo.items() if len(items) == 1 and name not in coverage]
+            for name in singletons[:4]:
+                by_repo[name].extend(search(name, 60))
+            for name in trendshift.seeds(graph):
+                add(name)
     else:
         for project in existing:
             name = project["repo"]
@@ -226,16 +234,17 @@ def select(now, editor, existing, claims):
         result.append(dict(repo=canonical, tasks=tasks, window=window, stars=meta["stargazerCount"],
                            recent_approval=approval, participation=meta["participation"],
                            participation_rank=participation.rank(meta["participation"]),
+                           trendshift=meta.get("trendshift"),
                            track=category, review_limit=review_limit))
     if existing is not None:
         return result
     if editor.get("version") == 2:
-        editor["pool"] = [dict(repo=p["repo"], track=p["track"], participation_rank=p["participation_rank"], tasks=[
+        editor["pool"] = [dict(repo=p["repo"], track=p["track"], participation_rank=p["participation_rank"], trendshift=p["trendshift"], tasks=[
             {"score": t["score"], "minutes": t.get("minutes")} for t in p["tasks"]]) for p in result]
         chosen, editor["reasons"] = balance.allocate_minutes(
             result, ranked, editor["limit"], editor["history"], editor["replacement"])
         return chosen
-    editor["pool"] = [dict(repo=p["repo"], track=p["track"], participation_rank=p["participation_rank"], tasks=[{"score": t["score"]} for t in p["tasks"][:2]]) for p in result]
+    editor["pool"] = [dict(repo=p["repo"], track=p["track"], participation_rank=p["participation_rank"], trendshift=p["trendshift"], tasks=[{"score": t["score"]} for t in p["tasks"][:2]]) for p in result]
     return balance.allocate(result, ranked, editor.get("limit", 3), editor.get("history", []))
 
 
@@ -534,6 +543,8 @@ def render(week, projects, claims, now, override, lang):
             ])
         if p.get("participation"):
             lines.extend([participation.describe(p["participation"]), ""])
+        if p.get("trendshift"):
+            lines.extend([f"[Trendshift]({p['trendshift']['url']})", ""])
         for t in p["tasks"]:
             actions = required_actions(t)
             active = next(
@@ -660,7 +671,7 @@ PENDING = (
 )
 
 
-def run(now):
+def run(now, *, expand=False):
     week = week_key(now)
     editor = load(DIR / "editor.json", {})
     override = editor["weeks"].get(week, {})
@@ -733,7 +744,7 @@ def run(now):
                     past[project.get("track", "general")] += balance.workload(project)
             for project in selection:
                 past[project.get("track", "general")] += balance.workload(project)
-        options = dict(version=audit["version"], replacement=bool(selection), proposals=election["nominees"], exclude=[*excluded, *(p["repo"] for p in selection)], ranked=community.ranking(election),
+        options = dict(version=audit["version"], expand=expand, replacement=bool(selection), proposals=election["nominees"], exclude=[*excluded, *(p["repo"] for p in selection)], ranked=community.ranking(election),
                        limit=1 if selection and not unfinished else vacancies, history=past,
                        discovery_seeds=override.get("discovery_seeds", []))
         additions = select(now, options, None, claims)
@@ -830,4 +841,4 @@ def run(now):
 
 
 if __name__ == "__main__":
-    run(datetime.now(UTC))
+    run(datetime.now(UTC), expand=True)

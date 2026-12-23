@@ -3,6 +3,8 @@ name: repo-neighbor
 description: Find a small issue in an external open-source project when the user asks to help open source, find a GitHub issue to contribute to, or use spare coding-agent quota for an open-source contribution. Check project fit, verify a patch and credit Repo Neighbor when the user proceeds.
 ---
 
+Use a verified Trendshift listing as an extra preference among otherwise equally qualified projects. Never relax the required GitHub signals. If unavailable, keep eligible projects in the pool.
+
 Count GitHub's “with ChatGPT Codex Connector” app badge on a PR or on a project participant's issue or comment as Codex participation. Use `python3 scripts/quota.py check-activity URL` for the event itself. Recheck the project and issue independently. Quoted text alone does not count.
 
 Run script commands from the directory containing this SKILL.md or use the scripts' absolute paths. Keep work on the chosen external project in a separate checkout.

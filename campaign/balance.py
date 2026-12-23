@@ -43,7 +43,7 @@ def allocate(pool, ranked, limit, history):
             deficit = SHARES[category] * (sum(counts.values()) + 1) - 100 * counts[category]
             rank = ordered.get(p["repo"].lower(), len(ordered))
             voted_seat = bool(ordered) and not chosen
-            return (rank if voted_seat else 0, -deficit, -p.get("participation_rank", 0), rank,
+            return (rank if voted_seat else 0, -deficit, -p.get("participation_rank", 0), -bool(p.get("trendshift")), rank,
                     -sum(t["score"] for t in p["tasks"][:2]), p["repo"].lower())
         pick = min(pool, key=priority)
         pool.remove(pick)
@@ -71,7 +71,7 @@ def allocate_minutes(pool, ranked, limit, history, replacement=False):
             category = p["track"]
             rank = ranks.get(p["repo"].casefold(), len(ranks))
             deficit = SHARES[category] * (sum(totals.values()) + 30) - 100 * totals[category]
-            return (rank if ballot else 0, -deficit, -p.get("participation_rank", 0), rank,
+            return (rank if ballot else 0, -deficit, -p.get("participation_rank", 0), -bool(p.get("trendshift")), rank,
                     -sum(t["score"] for t in p["tasks"][:2]), p["repo"].casefold())
         pick = min(remaining, key=priority)
         key = priority(pick)

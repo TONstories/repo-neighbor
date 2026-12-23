@@ -2,6 +2,8 @@
 
 ## Project selection
 
+Use the daily, weekly, monthly and yearly public [Trendshift](https://trendshift.io/) lists once per process. Match the exact GitHub owner and repository name. For a badge in a README, verify the canonical profile, title and GitHub link. A matching entry breaks ties after participation strength and before issue score. Preserve existing ballot seats and workload allocation. Missing pages and service outages confer no bonus. The public sample does not cover all historical entries.
+
 Include verified GitHub activity with ChatGPT Codex Connector, including a project participant's conversation comment sent through OpenAI's app. Treat this as a Codex signal. Links to the public activity distinguish a comment from a merged change.
 
 Select active public GitHub repositories with at least 100 stars, public authorship or contributor evidence for Codex or Claude Code, and a verified approving review on an open or merged PR in the previous 72 hours. Count the review submission time. Use the latest opinionated review from an owner, member or collaborator, exclude bots and self-approvals, and skip PRs with a changes-requested decision. Verify these signals again for a new reservation. Preserve earlier campaign records and follow existing reservations and tracked PRs to their outcomes.
