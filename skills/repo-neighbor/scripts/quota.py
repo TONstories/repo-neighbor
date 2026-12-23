@@ -104,6 +104,7 @@ def check_issue(url, expected_update, today, *, as_of=None):
             return dict(result, status="blocked", reason="participation_or_approval_unverified")
         return dict(result, status="blocked", reason="no_recent_project_approval")
     result["participation"] = meta["participation"]
+    result["trendshift"] = meta.get("trendshift")
     if item["submission_requirements"]:
         result["submission_requirements"] = item["submission_requirements"]
     actions = required_actions(item)
@@ -222,6 +223,8 @@ def main():
             )
             print(f"Project eligibility: {meta['stargazerCount']} stars; approval {approval['review']} ({approval['submitted_at']}).")
             print("Participation:", participation.describe(meta["participation"]))
+            if meta.get("trendshift"):
+                print("Trendshift:", meta["trendshift"]["url"])
             if args.runtime:
                 from local_model import draft
 
@@ -317,6 +320,8 @@ def main():
                 approval = item["recent_approval"]
                 print(f"  Eligibility: {item['stars']} stars; approval {approval['review']} ({approval['submitted_at']}).")
                 print("  Participation:", participation.describe(item.get("participation", ())))
+                if item.get("trendshift"):
+                    print("  Trendshift:", item["trendshift"]["url"])
                 print(
                     f"  Stack: {', '.join(item['stack'])} ({item['stack_source']}); {item['fit']}; estimate: {item['minutes']}"
                 )

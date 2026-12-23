@@ -189,7 +189,7 @@ def validate(url, login, *, expected=None, revision=None):
     return dict(title=issue["title"], body=text, kind=item["kind"], url=url,
                 guidance="\n".join(v for k, v in policies.items() if k in finder.POLICIES and k != "README.md")), dict(
         default=default["name"], base=default["target"]["oid"], updated=issue["updatedAt"],
-        participation=meta["participation"], stars=meta["stargazerCount"],
+        participation=meta["participation"], trendshift=meta.get("trendshift"), stars=meta["stargazerCount"],
         approval=finder.project_approval(repo, meta, now))
 
 
@@ -229,7 +229,7 @@ def choose(login, ledger, manual_url=None, queue=None, session=None):
     ledger["search"] = {k: v for k, v in report.items() if k != "candidates"}
     ledger["skipped"] = []
     choices = [item for item in report["candidates"] if item["url"].lower() not in used and eligible(item, login)]
-    choices.sort(key=lambda c: (-participation.rank(c["participation"]), c["url"].casefold() not in saved))
+    choices.sort(key=lambda c: (*participation.preference(c), c["url"].casefold() not in saved))
     if session and len(choices) >= 2:
         choices = prioritize(choices, session, ledger)
     for item in choices:
@@ -338,7 +338,7 @@ def prioritize(choices, session, ledger):
         verified |= evaluate(remaining, True)
     audit["verified"] = sorted(verified)
     return [c for _, c in sorted(enumerate(choices), key=lambda pair: (
-        -participation.rank(pair[1]["participation"]), str(pair[0]) not in verified))]
+        *participation.preference(pair[1]), str(pair[0]) not in verified))]
 
 
 def run(root, config, mode, url=None):

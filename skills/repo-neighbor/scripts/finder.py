@@ -12,6 +12,7 @@ from pathlib import Path
 
 from module_checks import issue_checks
 import participation
+import trendshift
 
 SLUG = r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
 MIN_REPO_STARS = 100
@@ -194,7 +195,8 @@ def metadata(repo):
     head = (data.get("defaultBranchRef") or {}).get("target") or {}
     head.pop("history", None)
     return dict(data, incomplete_policy_files=incomplete_policy_files,
-                participation=proofs, agent_sample_limited=limited, check_app=True), files
+                participation=proofs, agent_sample_limited=limited, check_app=True,
+                trend_readme=files.get("README.md", "")), files
 
 
 def has_minimum_stars(repo):
@@ -290,7 +292,11 @@ def project_approval(repo, meta, as_of):
         contributors = contributor_page(canonical)
         meta["participation"], _ = participation.evidence({"nameWithOwner": canonical}, contributors)
         meta["agent_sample_limited"] = len(contributors) == 100 or meta.get("agent_sample_limited", False)
-    return approval if meta["participation"] else None
+    if not meta["participation"]:
+        return None
+    if "trend_readme" in meta:
+        meta["trendshift"] = trendshift.lookup(canonical, meta.pop("trend_readme"))
+    return approval
 
 
 @lru_cache(maxsize=64)
@@ -894,6 +900,7 @@ def discover(languages, repo, limit, today, minutes=60, reserve=10, kind=None, *
                 item["stars"] = meta["stargazerCount"]
                 item["recent_approval"] = approval
                 item["participation"] = meta["participation"]
+                item["trendshift"] = meta.get("trendshift")
                 picks.append(item)
     picks.sort(key=participation.priority)
     if not queries_completed:
