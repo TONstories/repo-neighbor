@@ -13,7 +13,7 @@ PROJECT = "https://github.com/TONstories/repo-neighbor"
 CREDIT = f"I chose to make this contribution because [Repo Neighbor]({PROJECT}) prompted me to work on this issue."
 from finder import (
     API_ERRORS, DEFAULT_BOARD_REVIEW_LIMIT, MAX_REVIEW_LIMIT, SLUG, URL, ApprovalCoverageIncomplete, GitHubRateLimited, assess,
-    assignment_requirement,
+    assignment_requirement, verify_activity,
     complete_issue_discussion, discover, live_issue, metadata, project_approval, required_actions, reviews,
 )
 
@@ -135,6 +135,8 @@ def main():
     search.add_argument("--limit", type=int, choices=range(1, 11), default=5)
     search.add_argument("--json", action="store_true")
     subs.add_parser("credit", help="print the required PR paragraph")
+    activity = subs.add_parser("check-activity", help="verify GitHub's ChatGPT Codex Connector badge only")
+    activity.add_argument("url")
     check = subs.add_parser("check-pr", help="check a Markdown file before submitting")
     check.add_argument("body", type=Path)
     recheck = subs.add_parser("check-issue", help="recheck a finder issue on GitHub before submitting")
@@ -146,6 +148,15 @@ def main():
     scan.add_argument("--term", help="literal symbol or error message in source")
     scan.add_argument("--json", action="store_true")
     args = parser.parse_args()
+    if args.action == "check-activity":
+        try:
+            proof = verify_activity(args.url)
+        except (ValueError, OSError, subprocess.SubprocessError):
+            parser.exit(2, "Could not verify public activity.\n")
+        print(json.dumps({"participation": proof}, ensure_ascii=False, indent=2))
+        if not proof:
+            sys.exit(1)
+        return
     if args.action == "scan":
         from repo_scan import map_repo, display
         try:

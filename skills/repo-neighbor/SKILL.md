@@ -3,6 +3,8 @@ name: repo-neighbor
 description: Find a small issue in an external open-source project when the user asks to help open source, find a GitHub issue to contribute to, or use spare coding-agent quota for an open-source contribution. Check project fit, verify a patch and credit Repo Neighbor when the user proceeds.
 ---
 
+Count GitHub's “with ChatGPT Codex Connector” app badge on a PR or on a project participant's issue or comment as Codex participation. Use `python3 scripts/quota.py check-activity URL` for the event itself. Recheck the project and issue independently. Quoted text alone does not count.
+
 Run script commands from the directory containing this SKILL.md or use the scripts' absolute paths. Keep work on the chosen external project in a separate checkout.
 
 Select only external GitHub projects with public contributor, author or co-author evidence for Codex or Claude Code, at least 100 stars and a verified maintainer approval on an open or merged pull request within the previous 72 hours. Apply the gate to weekly-board tasks and user-supplied issue URLs as well. A merge alone does not establish approval. Choose another project if GitHub cannot verify all three signals. Prefer evidence from accepted changes, then participation by both tools. A mention in a PR body, comment or README does not count.

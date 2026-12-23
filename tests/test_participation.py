@@ -18,6 +18,62 @@ CLAUDE = {"name": "Claude Opus 5.5", "email": "noreply@anthropic.com"}
 
 
 class Signals(TestCase):
+    def event(self, **overrides):
+        return {**dict(html_url=ISSUE + "#issuecomment-77", author_association="OWNER",
+                       user=dict(login="person", type="User"), body="with ChatGPT Codex Connector",
+                       performed_via_github_app=dict(id=1144995, name="ChatGPT Codex Connector",
+                                                     slug="chatgpt-codex-connector", owner={"login": "openai"})),
+                **overrides}
+
+    def test_human_with_connector_badge_is_participation_not_merge(self):
+        proof = p.app_proof(REPO, self.event())
+        self.assertEqual((proof["agent"], proof["role"], proof["actor"], proof["accepted"]),
+                         ("Codex", "comment", "person", False))
+        self.assertIn("ChatGPT Codex Connector", p.describe([proof]))
+        self.assertEqual(p.app_proof(REPO, self.event(html_url=ISSUE))["role"], "issue-author")
+        self.assertEqual(p.app_proof(REPO, self.event(html_url=PR+"#issuecomment-55"))["role"], "comment")
+        self.assertIsNotNone(p.app_proof(REPO, self.event(author_association="CONTRIBUTOR")))
+
+    def test_ignore_text_lookalike_app_and_unaffiliated_comments(self):
+        app = self.event()["performed_via_github_app"]
+        for event in (self.event(performed_via_github_app=None), self.event(author_association="NONE"),
+                      self.event(html_url=ISSUE.replace(REPO, "another/kit")),
+                      self.event(performed_via_github_app=dict(app, id=9)),
+                      self.event(performed_via_github_app=dict(app, owner={"login": "another"})),
+                      self.event(performed_via_github_app=dict(app, slug="other"))):
+            self.assertIsNone(p.app_proof(REPO, event))
+
+    def test_connector_merge_promoted_without_counting_codex_twice(self):
+        pr = self.event(html_url=PR, pull_request={"merged_at": NOW.isoformat()})
+        proofs = p.include_activity(REPO, [p.app_proof(REPO, self.event())], [pr, self.event()])
+        self.assertEqual(len(proofs), 1)
+        self.assertTrue(proofs[0]["accepted"])
+        self.assertEqual(proofs[0]["url"], PR)
+
+    def test_project_accepts_comment_alone_only_with_both_other_gates(self):
+        finder.app_activity.cache_clear()
+        self.addCleanup(finder.app_activity.cache_clear)
+        meta = dict(META, participation=[], check_app=True, agent_sample_limited=False)
+        with patch("finder.rest_page", side_effect=[[], [self.event()]]) as rest, \
+                patch("finder.recent_approval", return_value=None) as approval:
+            self.assertIsNone(finder.project_approval(REPO, meta, NOW))
+            approval.return_value = APPROVAL
+            self.assertIsNone(finder.project_approval(REPO, dict(meta, stargazerCount=99), NOW))
+            rest.assert_not_called()
+            self.assertEqual(finder.project_approval(REPO, meta, NOW), APPROVAL)
+            self.assertEqual(meta["participation"][0]["role"], "comment")
+            self.assertEqual(rest.call_count, 2)
+
+    def test_direct_badge_lookup_binds_public_repo_and_comment_to_url(self):
+        import json
+        event = self.event()
+        with patch("finder.subprocess.check_output", side_effect=['{"visibility":"public"}', json.dumps(event)]):
+            self.assertIsNone(finder.verify_activity(PR + "#issuecomment-77"))
+        with patch("finder.subprocess.check_output", return_value='{"visibility":"private"}') as call:
+            with self.assertRaises(ValueError):
+                finder.verify_activity(event["html_url"])
+            call.assert_called_once()
+
     def test_no_match_by_name_or_prose_or_fake_address(self):
         for actor in ({"name": "Claude"}, dict(CODEX, email="someone@example.org"),
                       dict(CLAUDE, name="Developer"), {"login": "codex"}, {"name": "Claude Code helper"}):

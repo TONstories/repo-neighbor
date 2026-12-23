@@ -1,4 +1,4 @@
-"""Bounded public evidence. Names, PR prose, reviews and issue comments are not authorship."""
+"""Bounded public evidence. Match structured authors or app metadata, never prose."""
 import re
 
 # GitHub resolves Co-authored-by trailers into Commit.authors. Do not log raw addresses.
@@ -14,7 +14,38 @@ BOTS = {
     "chatgpt-codex-connector[bot]": "Codex", "openai-codex[bot]": "Codex",
     "claude[bot]": "Claude Code", "claude-code[bot]": "Claude Code",
 }
+CONNECTOR = "ChatGPT Codex Connector"
+ACTIVITY = re.compile(r"https://github\.com/([A-Za-z0-9_-][\w.-]*/[A-Za-z0-9_-][\w.-]*)/"
+                      r"(issues|pull)/([1-9][0-9]*)(?:#issuecomment-([1-9][0-9]*))?", re.ASCII)
 RULE = "Requires 100 GitHub stars, a verified PR approval in the last 72 hours and Codex or Claude Code authorship or participation."
+
+
+def app_proof(repo, event):
+    """The badge 'with ChatGPT Codex Connector' belongs to a human author's event."""
+    app = event.get("performed_via_github_app") or {}
+    user = event.get("user") or {}
+    url = event.get("html_url") or ""
+    match = ACTIVITY.fullmatch(url)
+    if (not match or match[1].casefold() != repo.casefold() or user.get("type") != "User"
+            or not user.get("login") or app.get("id") != 1144995 or app.get("slug") != "chatgpt-codex-connector"
+            or ((app.get("owner") or {}).get("login") or "").casefold() != "openai"):
+        return None
+    pr = match[2] == "pull" and not match[4]
+    association = event.get("author_association")
+    if not pr and association not in {"OWNER", "MEMBER", "COLLABORATOR", "CONTRIBUTOR"}:
+        return None
+    accepted = bool(pr and (event.get("pull_request") or {}).get("merged_at"))
+    return dict(agent="Codex", app=CONNECTOR, role="comment" if match[4] else "pr-author" if pr else "issue-author",
+                actor=user["login"], association=association, url=url, accepted=accepted)
+
+
+def include_activity(repo, proofs, events):
+    best = {r["agent"]: r for r in proofs}
+    for event in events:
+        proof = app_proof(repo, event)
+        if proof and ("Codex" not in best or (proof["accepted"] and not best["Codex"]["accepted"])):
+            best["Codex"] = proof
+    return list(best.values())
 
 
 def identity(actor):
@@ -75,5 +106,5 @@ def priority(item):
 
 
 def describe(proofs):
-    return " · ".join(f"{p['agent']} ({p['role']}, {'accepted' if p['accepted'] else 'participant'}) {p['url']}"
+    return " · ".join(f"{p.get('app', p['agent'])} ({p['role']}, {'accepted' if p['accepted'] else 'participant'}) {p['url']}"
                       for p in proofs)

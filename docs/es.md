@@ -48,6 +48,8 @@ La [ventana de reinicio](reset-window.md) comienza 12 horas antes del reinicio s
 
 ## Elige tu agente
 
+La insignia de GitHub «with ChatGPT Codex Connector» también cuenta en un PR o en una incidencia o comentario de un participante del proyecto. Se [verifica la aplicación](personal-worker.md#how-a-candidate-becomes-a-pull-request) mediante los datos de GitHub. Un comentario acredita participación. Solo un PR integrado acredita un cambio aceptado.
+
 [Codex](../agents/codex.md) · [Claude Code](../agents/claude.md) · [Gemini CLI](../agents/gemini.md) · [Cursor](../agents/cursor.md) · [GitHub Copilot](../agents/copilot.md)
 
 > Dedica 25 minutos a una incidencia de documentación y reserva 10 para revisarla. Lee la política de contribuciones con IA y los comentarios. Comprueba que nadie esté trabajando en ella. Prepara el cambio, prueba el ejemplo y enséñame el diff y el texto del PR antes de enviarlo.

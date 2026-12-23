@@ -40,6 +40,8 @@ python3 skills/repo-neighbor/scripts/quota.py brief https://github.com/OWNER/PRO
 
 ## Первый запуск
 
+Учитывается и отметка GitHub «with ChatGPT Codex Connector» у PR, задачи или комментария участника проекта. [Проверка по ссылке](personal-worker.md#how-a-candidate-becomes-a-pull-request) сверяет приложение с данными GitHub. Один комментарий подтверждает участие, для слияния нужен принятый PR.
+
 Нужны Python 3.8+ и авторизованный GitHub CLI. Выполните команды в терминале:
 
 ```sh
