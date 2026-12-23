@@ -324,7 +324,7 @@ def main():
                         help="Confirm you disabled paid overage with your provider.")
     args = parser.parse_args()
     if args.before_hours is None:
-        args.before_hours = 12 if args.mode == "suggest" else 10
+        args.before_hours = 12
     args.account_id = None
     if args.mode != "check" and not args.included_only:
         parser.error("Disable paid overage first, then confirm with --included-only.")

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import pilot
 
 from community import BASE, local_work, parse, week
 from run import URL, load
@@ -245,7 +246,7 @@ def pilot_sessions(rows, tasks, pulls, as_of):
     }
 
 
-def report(work, claims, supplement, lookup, *, as_of=None):
+def report(work, claims, supplement, lookup, *, as_of=None, partners=None, comment_lookup=None):
     if as_of is not None and as_of.tzinfo is None:
         raise ValueError("Follow-up timestamp must include a timezone")
     tasks = {}
@@ -375,6 +376,10 @@ def report(work, claims, supplement, lookup, *, as_of=None):
     }
     if "sessions" in supplement:
         result["pilot_sessions"] = pilot_sessions(supplement["sessions"], tasks, pulls, as_of)
+    if partners is not None:
+        result["coordinated"] = pilot.coordinated(
+            partners, result.get("pilot_sessions", {}).get("entries", []), pulls, comment_lookup, as_of)
+        result["milestones"] = pilot.milestones(pulls)
     if as_of is not None:
         overlaps = overlapping_submissions(pulls, tasks)
         scope = [("all", pulls)] + [
@@ -400,6 +405,14 @@ def report(work, claims, supplement, lookup, *, as_of=None):
             }
             for label, rows in scope
         }}
+        for label, rows in scope:
+            counts = result["totals"] if label == "all" else result["cohorts"][label]
+            reviewed = result["follow_up"]["counts"][label]["reviewed_or_decided"]
+            counts["ratios"] = {
+                "tested_per_task": counts["tested_patches"] / counts["tasks"] if counts["tasks"] else None,
+                "merged_per_submission": counts["merged"] / len(rows) if rows else None,
+                "merged_per_reviewed_or_decided": counts["merged"] / reviewed if reviewed else None,
+            }
     return result
 
 
@@ -407,6 +420,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--campaigns", type=Path, default=Path("campaigns"))
     parser.add_argument("--supplement", type=Path, required=True)
+    parser.add_argument("--partners", type=Path, help="Check a coordinated pilot roster against project comments")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--live", action="store_true", help="Read each unique PR from GitHub")
     mode.add_argument("--snapshot", type=Path, help="Replay saved GitHub PR responses keyed by lowercase URL")
@@ -425,9 +439,15 @@ def main():
             snapshot[url] = read_pr(url, include_reviews=args.as_of is not None)
         return snapshot[url]
 
+    def comment_lookup(url):
+        if args.live:
+            snapshot[url] = pilot.read_comment(url)
+        return snapshot[url]
+
     data = report(
         local_work(args.campaigns), load(args.campaigns / "ledger.json", {"claims": []})["claims"],
         json.loads(args.supplement.read_text()), lookup, as_of=args.as_of,
+        partners=json.loads(args.partners.read_text()) if args.partners else None, comment_lookup=comment_lookup,
     )
     if args.save_snapshot:
         args.save_snapshot.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n")

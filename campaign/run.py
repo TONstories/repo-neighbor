@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 sys.path.insert(
     0, str(Path(__file__).resolve().parents[1] / "skills/repo-neighbor/scripts")
 )
+import participation
 from finder import (
     ApprovalCoverageIncomplete,
     DEFAULT_BOARD_REVIEW_LIMIT,
@@ -191,7 +192,7 @@ def select(now, editor, existing, claims):
             editor.setdefault("approval_unverified", []).append(repo)
             continue
         if not approval:
-            skipped[repo] = "Requires 100 GitHub stars and a verified PR approval in the last 72 hours"
+            skipped[repo] = participation.RULE
             continue
         category = balance.track(meta)
         if (existing is None and editor.get("version") == 2
@@ -223,17 +224,18 @@ def select(now, editor, existing, claims):
         if existing is None and editor.get("version") == 2:
             tasks = tasks[:max(2, 2 * slots(window, claims, now, repo))]
         result.append(dict(repo=canonical, tasks=tasks, window=window, stars=meta["stargazerCount"],
-                           recent_approval=approval,
+                           recent_approval=approval, participation=meta["participation"],
+                           participation_rank=participation.rank(meta["participation"]),
                            track=category, review_limit=review_limit))
     if existing is not None:
         return result
     if editor.get("version") == 2:
-        editor["pool"] = [dict(repo=p["repo"], track=p["track"], tasks=[
+        editor["pool"] = [dict(repo=p["repo"], track=p["track"], participation_rank=p["participation_rank"], tasks=[
             {"score": t["score"], "minutes": t.get("minutes")} for t in p["tasks"]]) for p in result]
         chosen, editor["reasons"] = balance.allocate_minutes(
             result, ranked, editor["limit"], editor["history"], editor["replacement"])
         return chosen
-    editor["pool"] = [dict(repo=p["repo"], track=p["track"], tasks=[{"score": t["score"]} for t in p["tasks"][:2]]) for p in result]
+    editor["pool"] = [dict(repo=p["repo"], track=p["track"], participation_rank=p["participation_rank"], tasks=[{"score": t["score"]} for t in p["tasks"][:2]]) for p in result]
     return balance.allocate(result, ranked, editor.get("limit", 3), editor.get("history", []))
 
 
@@ -364,7 +366,7 @@ def transition(command, user, claims, week, projects, now, requires=None, body="
     except ApprovalCoverageIncomplete:
         return APPROVAL_UNVERIFIED
     if not approval:
-        return "The repository needs at least 100 GitHub stars and a verified PR approval in the last 72 hours."
+        return participation.RULE
     if issue:
         issue = complete_issue_discussion(issue)
         if issue is None:
@@ -530,6 +532,8 @@ def render(week, projects, claims, now, override, lang):
                 f"GitHub ★ {p['stars']} · [APPROVED]({approval['review']}) · {approval['submitted_at']}",
                 "",
             ])
+        if p.get("participation"):
+            lines.extend([participation.describe(p["participation"]), ""])
         for t in p["tasks"]:
             actions = required_actions(t)
             active = next(
@@ -623,6 +627,39 @@ def reconcile_hold(secret, claim):
         desk_command(secret, id=claim["bridge"], op="review" if claim["status"] == "open" else "release")
 
 
+def desk_ready(secret, required):
+    if not secret:
+        return not required
+    try:
+        # Issue zero cannot identify a real reservation.
+        return desk_command(secret, op="release", id="0")
+    except (OSError, ValueError):
+        return False
+
+
+def sync_claims(ledger, bridge, now):
+    claims = ledger["claims"]
+    required = os.getenv("RN_REQUIRE_BRIDGE") == "1" or any(c.get("bridge") for c in claims)
+    if not desk_ready(bridge, required):
+        ledger["desk_unavailable"] = True
+        print("Shared desk unavailable. Reservation requests remain queued.")
+        return False
+    ledger.pop("desk_unavailable", None)
+    previous = [(c, c["status"]) for c in claims if c["status"] in ("held", "open", "closed")]
+    refresh_claims(claims, now)
+    for claim, old_state in previous:
+        if claim["status"] != old_state:
+            reconcile_hold(bridge, claim)
+    return True
+
+
+PENDING = (
+    "> Shared desk offline. Wait for a reservation receipt before starting work.\n"
+    "> Бронирование приостановлено. Дождитесь подтверждения перед началом работы.\n"
+    "> Reservas en espera. Espera la confirmación antes de empezar.\n\n"
+)
+
+
 def run(now):
     week = week_key(now)
     editor = load(DIR / "editor.json", {})
@@ -634,10 +671,6 @@ def run(now):
     ledger = load(DIR / "ledger.json", {"claims": [], "receipts": {}})
     claims = ledger["claims"]
     bridge = os.getenv("RN_CAMPAIGN_BRIDGE")
-    if os.getenv("RN_REQUIRE_BRIDGE") == "1":
-        # GitHub issue numbers start at one. This checks credentials without releasing real work.
-        if not bridge or not desk_command(bridge, op="release", id="0"):
-            raise RuntimeError("Shared desk bridge is required for published campaign claims.")
     if os.getenv("RN_IMPORT_MOBILE") == "1":
         from mobile import read_export
         try:
@@ -645,11 +678,7 @@ def run(now):
             ledger.pop("mobile_stale", None)
         except (OSError, ValueError, KeyError, TypeError):
             ledger["mobile_stale"] = True
-    active_before = [(c, c["status"]) for c in claims if c["status"] in ("held", "open", "closed")]
-    refresh_claims(claims, now)
-    for claim, old_state in active_before:
-        if claim["status"] != old_state:
-            reconcile_hold(bridge, claim)
+    connected = sync_claims(ledger, bridge, now)
     requests = list(inbox())
     for request in requests:
         key = str(request["number"])
@@ -738,7 +767,8 @@ def run(now):
     for request in requests:
         key = str(request["number"])
         if (
-            not request["title"].startswith(("qfg ", "rn "))
+            not connected
+            or not request["title"].startswith(("qfg ", "rn "))
             or key in ledger["receipts"]
         ):
             continue
@@ -767,6 +797,9 @@ def run(now):
                     reconcile_hold(bridge, claim)
             ledger["receipts"][key] = receipt
     community.reports(DIR, ledger, projects, now, override)
+    if not connected:
+        report = DIR / "reports" / "README.md"
+        report.write_text(PENDING + report.read_text())
     save(board, projects)
     save(DIR / "ledger.json", ledger)
     for data in sorted((DIR / "archive").glob("*/projects.json")):
@@ -777,12 +810,13 @@ def run(now):
             ("es", "board.es.md"),
         ):
             (data.parent / file).write_text(
-                render(
+                (PENDING if not connected and key == week else "") + render(
                     key, load(data, []), claims, now, editor["weeks"].get(key, {}), lang
                 )
             )
     (DIR / "README.md").write_text(
-        "# Projects of the week · Проекты недели · Proyectos de la semana\n\n"
+        (PENDING if not connected else "")
+        + "# Projects of the week · Проекты недели · Proyectos de la semana\n\n"
         + " · ".join(
             f"[{lang}](archive/{week}/{file})"
             for lang, file in (

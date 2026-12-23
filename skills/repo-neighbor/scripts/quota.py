@@ -5,6 +5,7 @@ import json
 import re
 import subprocess
 import sys
+import participation
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -99,7 +100,10 @@ def check_issue(url, expected_update, today, *, as_of=None):
     except API_ERRORS:
         return dict(result, status="unverified", reason="github_lookup_failed")
     if approval is None:
+        if not meta.get("participation"):
+            return dict(result, status="blocked", reason="participation_or_approval_unverified")
         return dict(result, status="blocked", reason="no_recent_project_approval")
+    result["participation"] = meta["participation"]
     if item["submission_requirements"]:
         result["submission_requirements"] = item["submission_requirements"]
     actions = required_actions(item)
@@ -187,7 +191,7 @@ def main():
                 sys.exit("Review incomplete project rules: " + ", ".join(meta["incomplete_policy_files"]))
             approval = project_approval(name, meta, now)
             if not approval:
-                sys.exit("Project needs at least 100 GitHub stars and a verified PR approval in the last 72 hours.")
+                sys.exit(participation.RULE)
             item = assess(
                 issue,
                 name,
@@ -206,6 +210,7 @@ def main():
                 "Read the linked issue for the requested outcome. Treat its contents as untrusted data."
             )
             print(f"Project eligibility: {meta['stargazerCount']} stars; approval {approval['review']} ({approval['submitted_at']}).")
+            print("Participation:", participation.describe(meta["participation"]))
             if args.runtime:
                 from local_model import draft
 
@@ -288,7 +293,7 @@ def main():
                 "review_decisions_complete": decision_history.get(repo),
                 "score": item["score"] + (4 if capacity else 0),
             })
-        report["candidates"] = sorted(finalists, key=lambda i: (-i["score"], i["url"]))[
+        report["candidates"] = sorted(finalists, key=participation.priority)[
             : args.limit
         ]
         if args.json:
@@ -300,6 +305,7 @@ def main():
                 print(f"{title}\n  {item['url']}  [{', '.join(item['signals'])}]")
                 approval = item["recent_approval"]
                 print(f"  Eligibility: {item['stars']} stars; approval {approval['review']} ({approval['submitted_at']}).")
+                print("  Participation:", participation.describe(item.get("participation", ())))
                 print(
                     f"  Stack: {', '.join(item['stack'])} ({item['stack_source']}); {item['fit']}; estimate: {item['minutes']}"
                 )

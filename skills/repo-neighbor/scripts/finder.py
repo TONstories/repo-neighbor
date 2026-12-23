@@ -11,6 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from module_checks import issue_checks
+import participation
 
 SLUG = r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
 MIN_REPO_STARS = 100
@@ -49,11 +50,11 @@ LANGS = {
     "Kotlin": ("kt|kts", "build.gradle.kts", "Gradle tests"),
     "C#": ("cs|csproj", "global.json", "dotnet test"),
 }
-ISSUE = """number title url body state locked updatedAt
+ISSUE = """number title url body state locked updatedAt authorAssociation
  parent{url state locked assignees(first:1){totalCount} labels(first:40){nodes{name}}}
  subIssues(first:12){totalCount nodes{url state}} assignees(first:1){totalCount}
  labels(first:40){nodes{name}} comments(last:8){totalCount nodes{body authorAssociation}}
- closedByPullRequestsReferences(first:1){totalCount}"""
+ closedByPullRequestsReferences(first:1){totalCount nodes{url}}"""
 POLICIES = [
     "CONTRIBUTING.md",
     ".github/CONTRIBUTING.md",
@@ -78,7 +79,7 @@ FILES = (
     ]
 )
 META = """repositoryTopics(first:50){nodes{topic{name}}} nameWithOwner stargazerCount description isPrivate isFork isArchived isDisabled pushedAt
- licenseInfo{spdxId} primaryLanguage{name} defaultBranchRef{name} """ + " ".join(
+ licenseInfo{spdxId} primaryLanguage{name} """ + participation.HISTORY + " ".join(
     'f%d:object(expression:"HEAD:%s"){... on Blob{%s}}'
     % (
         i,
@@ -168,7 +169,9 @@ def metadata(repo):
         o=owner,
         n=name,
     )["repository"]
-    if not has_minimum_stars(data):
+    if not has_minimum_stars(data) or data.get("isPrivate") or data["nameWithOwner"].casefold() in {
+        "nowledge-co/hawdb", "tonstories/repo-neighbor"
+    }:
         return {}, {}
     files = {}
     incomplete_policy_files = []
@@ -186,7 +189,12 @@ def metadata(repo):
             files[path] = (text or "")[:MAX_FILE_TEXT]
     if declared_outside_scope(data, files):
         return {}, {}
-    return {**data, "incomplete_policy_files": incomplete_policy_files}, files
+    proofs, limited = participation.evidence(data)
+    data.pop("agentPRs", None)
+    head = (data.get("defaultBranchRef") or {}).get("target") or {}
+    head.pop("history", None)
+    return dict(data, incomplete_policy_files=incomplete_policy_files,
+                participation=proofs, agent_sample_limited=limited), files
 
 
 def has_minimum_stars(repo):
@@ -267,9 +275,34 @@ def complete_issue_discussion(issue):
 
 
 def project_approval(repo, meta, as_of):
-    if has_minimum_stars(meta):
-        return recent_approval(meta.get("nameWithOwner", repo).casefold(), as_of)
-    return None
+    if not has_minimum_stars(meta):
+        return None
+    canonical = meta.get("nameWithOwner", repo)
+    approval = recent_approval(canonical.casefold(), as_of)
+    if not approval:
+        return None
+    if not meta.get("participation"):
+        contributors = contributor_page(canonical)
+        meta["participation"], _ = participation.evidence({"nameWithOwner": canonical}, contributors)
+        meta["agent_sample_limited"] = len(contributors) == 100 or meta.get("agent_sample_limited", False)
+    return approval if meta["participation"] else None
+
+
+@lru_cache(maxsize=64)
+def contributor_page(repo):
+    if not re.fullmatch(SLUG, repo):
+        raise ValueError("Invalid repository")
+    command = ["gh", "api", "--hostname", "github.com", f"repos/{repo}/contributors?per_page=100"]
+    GRAPH_CALLS.append(hash(tuple(command)))
+    result = subprocess.run(command, text=True, capture_output=True, timeout=30)
+    if result.returncode:
+        if RATE_LIMIT_MESSAGE.search(result.stderr):
+            raise GitHubRateLimited("GitHub contributors rate limit reached")
+        raise RuntimeError("Cannot establish repository contributors")
+    rows = json.loads(result.stdout or "[]")
+    if not isinstance(rows, list):
+        raise RuntimeError("Unexpected contributors response")
+    return rows
 
 
 class ApprovalCoverageIncomplete(RuntimeError):
@@ -788,6 +821,8 @@ def discover(languages, repo, limit, today, minutes=60, reserve=10, kind=None, *
             coverage.add("policy_file_limit")
             continue
         approval = fetch("project_approval", project_approval, name, meta, as_of)
+        if meta.get("agent_sample_limited"):
+            coverage.add("participation_sample")
         if not approval:
             continue
         children = list(
@@ -816,8 +851,9 @@ def discover(languages, repo, limit, today, minutes=60, reserve=10, kind=None, *
             if item:
                 item["stars"] = meta["stargazerCount"]
                 item["recent_approval"] = approval
+                item["participation"] = meta["participation"]
                 picks.append(item)
-    picks.sort(key=lambda i: (-i["score"], i["url"]))
+    picks.sort(key=participation.priority)
     if not queries_completed:
         status = "api_error"
     elif errors or coverage:

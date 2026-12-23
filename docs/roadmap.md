@@ -2,7 +2,7 @@
 
 ## Project selection
 
-Select active public GitHub repositories with at least 100 stars and a verified approving review on an open or merged PR in the previous 72 hours. Count the review submission time. Use the latest opinionated review from an owner, member or collaborator, exclude bots and self-approvals, and skip PRs with a changes-requested decision. Verify these signals again for a new reservation. Preserve earlier campaign records and follow existing reservations and tracked PRs to their outcomes.
+Select active public GitHub repositories with at least 100 stars, public authorship or contributor evidence for Codex or Claude Code, and a verified approving review on an open or merged PR in the previous 72 hours. Count the review submission time. Use the latest opinionated review from an owner, member or collaborator, exclude bots and self-approvals, and skip PRs with a changes-requested decision. Verify these signals again for a new reservation. Preserve earlier campaign records and follow existing reservations and tracked PRs to their outcomes.
 
 ## Pilot and expansion
 
@@ -12,6 +12,12 @@ Select active public GitHub repositories with at least 100 stars and a verified 
 4. Track a ready patch, an opened PR and an upstream decision as separate milestones. Record the PR URL and head, pending or failed checks, and the next action. Revisit open PRs on a meaningful change and at the 30-day checkpoint. Fix in-scope failures on the existing branch with a normal fast-forward update.
 5. For the two-project coordinated pilot, track up to ten sessions and aim for three appropriate submissions and one confirmed merge. Track these pilot outcomes separately from the overall contribution results. Keep TypeScript/JavaScript, Go and Python as the first priorities. Extend Rust and one of JVM or .NET when a participant requests it and someone can maintain the fixtures. Validate each new stack with an upstream pilot and a negative control.
 6. Aim for six attributable merges across at least three projects in six months and record any repeat invitation. Start a GitLab or Forgejo adapter when a project there agrees to pilot.
+
+## December 23, 2026 outcome check
+
+Of five unique credited upstream PRs, four merged across three projects. [MiniSearch #3279](https://github.com/felladrin/MiniSearch/pull/3279) merged and [OnlyRead #55](https://github.com/onlyreadai/onlyread/pull/55) closed without merging. Two additional merges would reach the six-merge goal by May 26, 2027. A decision on a PR does not enroll a project in a pilot.
+
+The [coordinated roster](../campaigns/pilot.json) contains one reviewer commitment. The [pilot report](../campaigns/guide.md#coordinated-pilot) requires two separate confirmations. Keep six undocumented historical stops unknown even if later evidence rules out resuming those issues. Check demand, an owner for tests and two independent eligible issues before adding Lua.
 
 ## November 27, 2026 contributor outcomes
 

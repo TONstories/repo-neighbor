@@ -42,10 +42,12 @@ For a coordinated session, reserve your issue on the weekly board and wait for c
 
 **Before your Codex quota resets.** Check the actual allowance or opt into a foreground watch. You choose the reserve and the issue. The watch can prepare one local documentation draft. [Pre-reset setup](docs/reset-window.md)
 
+**Personal worker.** An operator can install a separate [macOS worker](docs/personal-worker.md) with a private provider and explicit permission to publish. It checks tracked PRs before taking independent work. The volunteer guide never enables personal publishing.
+
 <details>
 <summary>Search filters, portable briefs and local models</summary>
 
-Filter by repository with `--repo owner/name`, or use `--json` for scored results. A project needs at least 100 GitHub stars and a verified maintainer approval on an open or merged PR in the last 72 hours. The finder recognizes common invitation labels, including `good-first-issue`, `beginner-friendly` and `help-wanted`. It checks project policy and file references. It reports incomplete search coverage and distinguishes estimated review capacity from an incomplete or failed review lookup. Its default weekly board estimate excludes reservations and maintainer-specific limits. Verify the scope in the target project. [Selection and roadmap](docs/roadmap.md)
+Filter by repository with `--repo owner/name`, or use `--json` for scored results. A project needs at least 100 GitHub stars, a verified maintainer approval on an open or merged PR in the last 72 hours, and public Codex or Claude Code participation. Each candidate links to its evidence. Merged or default-branch contributions rank first. A matching name in issue text is insufficient. The finder recognizes common invitation labels, including `good-first-issue`, `beginner-friendly` and `help-wanted`. It checks project policy and file references. It reports incomplete search coverage and distinguishes estimated review capacity from an incomplete or failed review lookup. Its default weekly board estimate excludes reservations and maintainer-specific limits. Verify the scope in the target project. [Selection and roadmap](docs/roadmap.md)
 
 ```sh
 python3 skills/repo-neighbor/scripts/quota.py find --language Python --language TypeScript --minutes 90 --reserve 15 --kind tests --json
