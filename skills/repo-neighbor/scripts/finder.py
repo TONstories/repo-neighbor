@@ -194,7 +194,7 @@ def metadata(repo):
     head = (data.get("defaultBranchRef") or {}).get("target") or {}
     head.pop("history", None)
     return dict(data, incomplete_policy_files=incomplete_policy_files,
-                participation=proofs, agent_sample_limited=limited), files
+                participation=proofs, agent_sample_limited=limited, check_app=True), files
 
 
 def has_minimum_stars(repo):
@@ -281,6 +281,11 @@ def project_approval(repo, meta, as_of):
     approval = recent_approval(canonical.casefold(), as_of)
     if not approval:
         return None
+    if meta.get("check_app") and not any(p["agent"] == "Codex" and p["accepted"] for p in meta["participation"]):
+        events, partial = app_activity(canonical)
+        meta["participation"] = participation.include_activity(canonical, meta["participation"], events)
+        meta["agent_sample_limited"] |= partial
+        meta["check_app"] = False
     if not meta.get("participation"):
         contributors = contributor_page(canonical)
         meta["participation"], _ = participation.evidence({"nameWithOwner": canonical}, contributors)
@@ -290,19 +295,56 @@ def project_approval(repo, meta, as_of):
 
 @lru_cache(maxsize=64)
 def contributor_page(repo):
+    return rest_page(repo, "contributors?per_page=100")
+
+
+def rest_page(repo, path):
     if not re.fullmatch(SLUG, repo):
         raise ValueError("Invalid repository")
-    command = ["gh", "api", "--hostname", "github.com", f"repos/{repo}/contributors?per_page=100"]
+    command = ["gh", "api", "--hostname", "github.com", f"repos/{repo}/{path}"]
     GRAPH_CALLS.append(hash(tuple(command)))
     result = subprocess.run(command, text=True, capture_output=True, timeout=30)
     if result.returncode:
         if RATE_LIMIT_MESSAGE.search(result.stderr):
-            raise GitHubRateLimited("GitHub contributors rate limit reached")
-        raise RuntimeError("Cannot establish repository contributors")
+            raise GitHubRateLimited("GitHub participation rate limit reached")
+        raise RuntimeError("Cannot establish repository participation")
     rows = json.loads(result.stdout or "[]")
     if not isinstance(rows, list):
-        raise RuntimeError("Unexpected contributors response")
+        raise RuntimeError("Unexpected participation response")
     return rows
+
+
+@lru_cache(maxsize=64)
+def app_activity(repo):
+    """Use the REST field that GitHub does not expose on GraphQL IssueComment."""
+    events = []
+    partial = False
+    for path in ("issues?state=all&", "issues/comments?"):
+        rows = rest_page(repo, path + "sort=updated&direction=desc&per_page=100")
+        partial |= len(rows) == 100
+        for row in rows:
+            if participation.app_proof(repo, row):
+                events.append({k: row.get(k) for k in (
+                    "html_url", "author_association", "user", "performed_via_github_app", "pull_request")})
+        if any((e.get("pull_request") or {}).get("merged_at") for e in events):
+            break
+    return events, partial
+
+
+def verify_activity(url):
+    match = participation.ACTIVITY.fullmatch(url)
+    if not match:
+        raise ValueError("Expected an issue, PR or conversation comment URL")
+    repo = match[1]
+    def read(path):
+        return json.loads(subprocess.check_output(
+            ["gh", "api", "--hostname", "github.com", "repos/" + repo + path],
+            timeout=30, stderr=subprocess.PIPE))
+    if read("").get("visibility") != "public":
+        raise ValueError("Expected a public repository")
+    path = "/issues/comments/" + match[4] if match[4] else "/issues/" + match[3]
+    proof = participation.app_proof(repo, read(path))
+    return proof if proof and proof["url"].casefold() == url.casefold() else None
 
 
 class ApprovalCoverageIncomplete(RuntimeError):

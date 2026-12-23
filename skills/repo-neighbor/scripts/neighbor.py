@@ -144,6 +144,7 @@ def validate(url, login, *, expected=None, revision=None):
         raise Stop("excluded_issue")
     repo = match[1]
     finder.metadata.cache_clear()
+    finder.app_activity.cache_clear()
     finder.contributor_page.cache_clear()
     finder.reviews.cache_clear()
     now = datetime.now(timezone.utc)

@@ -26,6 +26,14 @@ python3 -E -s -B skills/repo-neighbor/scripts/neighbor.py preview
 
 ## How a candidate becomes a pull request
 
+GitHub displays “with ChatGPT Codex Connector” next to a person's login. The finder checks `performed_via_github_app` against OpenAI's app ID, owner and slug. It samples up to 100 recently updated issues and PRs and up to 100 conversation comments when needed. A PR can establish participation directly. An issue or comment requires an owner, member, collaborator or contributor. A comment counts as participation. Only a merged PR can turn an app event into accepted-change evidence. Codex counts once even if several signals match.
+
+To check a public badge outside the sample, run this command. It checks the event independently of stars, approval and availability.
+
+```sh
+python3 skills/repo-neighbor/scripts/quota.py check-activity 'https://github.com/orwa-mahmoud/nightshift/issues/219#issuecomment-7203456971'
+```
+
 Manual runs may pair two distinct unresolved issues when the local model declines both. Each task must still match its recorded base and issue state. Only a provider that confirms coverage may process the batch. The worker checks both patches separately and rejects incomplete batches. It publishes at most the current change. A second tested draft must pass fresh checks on a later manual run. If the provider cannot confirm funding, the worker stops without trying another provider.
 
 Discovery samples 60 default-branch commits, 24 recently updated open or merged PRs and their last three commits, with up to ten authors per commit. If needed it tries up to 100 contributors. It recognizes known bot accounts and explicit author identities in GitHub's structured author data. A Git trailer can be self-declared. These signals establish public attribution, not the origin of every line or permission to use AI. Missing proof excludes the project. A truncated sample is marked partial.

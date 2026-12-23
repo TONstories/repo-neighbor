@@ -2,6 +2,8 @@
 
 ## Project selection
 
+Include verified GitHub activity with ChatGPT Codex Connector, including a project participant's conversation comment sent through OpenAI's app. Treat this as a Codex signal. Links to the public activity distinguish a comment from a merged change.
+
 Select active public GitHub repositories with at least 100 stars, public authorship or contributor evidence for Codex or Claude Code, and a verified approving review on an open or merged PR in the previous 72 hours. Count the review submission time. Use the latest opinionated review from an owner, member or collaborator, exclude bots and self-approvals, and skip PRs with a changes-requested decision. Verify these signals again for a new reservation. Preserve earlier campaign records and follow existing reservations and tracked PRs to their outcomes.
 
 ## Pilot and expansion
