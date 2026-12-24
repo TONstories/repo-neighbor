@@ -839,6 +839,144 @@
         "walidboulanouar/freefall": "Issue search incomplete",
         "ytmdesktop/ytmdesktop": "No eligible issues"
       }
+    },
+    {
+      "ballot": {
+        "nominees": {},
+        "votes": {}
+      },
+      "discovery": {
+        "aeneasverif/aeneas": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "aome510/spotify-player": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "cakeml/cakeml": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "celabshq/libcrux": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "global": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample",
+            "search_result_limit"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "goauthentik/authentik": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "hemantkarya/bloomeetunes": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "mlflow/mlflow": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "nhost/nhost": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "nota-daw/nota": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "simplesamlphp/simplesamlphp": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "stablyai/orca": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "vuilabsai/luna-translator": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "walidboulanouar/freefall": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        }
+      },
+      "history": {
+        "defensive-security": 0,
+        "fun": 492,
+        "general": 470,
+        "public-good": 0,
+        "science": 0
+      },
+      "limit": 3,
+      "pool": [],
+      "reasons": [],
+      "replacement": false,
+      "selected": [],
+      "skipped": {
+        "aeneasverif/aeneas": "Issue search incomplete",
+        "aome510/spotify-player": "No eligible issues",
+        "cakeml/cakeml": "Issue search incomplete",
+        "celabshq/libcrux": "Issue search incomplete",
+        "goauthentik/authentik": "No eligible issues",
+        "hemantkarya/bloomeetunes": "Issue search incomplete",
+        "mlflow/mlflow": "Review capacity could not be verified",
+        "nhost/nhost": "No eligible issues",
+        "nota-daw/nota": "No eligible issues",
+        "simplesamlphp/simplesamlphp": "No eligible issues",
+        "stablyai/orca": "No eligible issues",
+        "vuilabsai/luna-translator": "Issue search incomplete",
+        "walidboulanouar/freefall": "Issue search incomplete"
+      }
     }
   ],
   "shares": {

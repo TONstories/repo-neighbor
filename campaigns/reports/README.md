@@ -1,6 +1,6 @@
 # Community desk · Сообщество · Comunidad
 
-[Today / Сегодня](2026-12-24.md) · [This week / Эта неделя](2026-W52.md) · [Next ballot / Голосование](2026-W53.md)
+[Today / Сегодня](2026-12-25.md) · [This week / Эта неделя](2026-W52.md) · [Next ballot / Голосование](2026-W53.md)
 
 Lifetime: 1 participant · 0 PRs · 0 merged · **$0–$0 estimated replacement value** · 0 unpriced.
 
