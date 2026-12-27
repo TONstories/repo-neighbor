@@ -1846,6 +1846,153 @@
         "supersonic-app/supersonic": "No eligible issues",
         "walidboulanouar/freefall": "Issue search incomplete"
       }
+    },
+    {
+      "ballot": {
+        "nominees": {},
+        "votes": {}
+      },
+      "discovery": {
+        "aeneasverif/aeneas": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "cakeml/cakeml": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "freecad/freecad": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample",
+            "search_result_limit"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "future-agi/future-agi": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "global": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample",
+            "search_result_limit"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "goauthentik/authentik": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "heygen-com/hyperframes": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "loserdenji/bitchord-desktop-revived": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "nextcloud/user_saml": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "nota-daw/nota": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "pear-devs/pear-desktop": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "pennersr/django-allauth": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "rattle-foundation/rattle": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "stablyai/orca": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "walidboulanouar/freefall": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        }
+      },
+      "history": {
+        "defensive-security": 0,
+        "fun": 492,
+        "general": 470,
+        "public-good": 0,
+        "science": 0
+      },
+      "limit": 3,
+      "pool": [],
+      "reasons": [],
+      "replacement": false,
+      "selected": [],
+      "skipped": {
+        "aeneasverif/aeneas": "No eligible issues",
+        "cakeml/cakeml": "Issue search incomplete",
+        "freecad/freecad": "Review capacity could not be verified",
+        "future-agi/future-agi": "Issue search incomplete",
+        "goauthentik/authentik": "No eligible issues",
+        "heygen-com/hyperframes": "No eligible issues",
+        "loserdenji/bitchord-desktop-revived": "Issue search incomplete",
+        "nextcloud/user_saml": "No eligible issues",
+        "nota-daw/nota": "No eligible issues",
+        "pear-devs/pear-desktop": "Issue search incomplete",
+        "pennersr/django-allauth": "No eligible issues",
+        "rattle-foundation/rattle": "Review capacity could not be verified",
+        "stablyai/orca": "No eligible issues",
+        "walidboulanouar/freefall": "Issue search incomplete"
+      }
     }
   ],
   "shares": {
