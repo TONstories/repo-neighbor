@@ -1993,6 +1993,185 @@
         "stablyai/orca": "No eligible issues",
         "walidboulanouar/freefall": "Issue search incomplete"
       }
+    },
+    {
+      "ballot": {
+        "nominees": {},
+        "votes": {}
+      },
+      "discovery": {
+        "aeneasverif/aeneas": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "cerberauth/vulnapi": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "cog-creators/red-discordbot": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "fizzbee-io/fizzbee": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "future-agi/future-agi": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "global": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample",
+            "search_result_limit"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "goauthentik/authentik": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "heygen-com/hyperframes": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "kalarislabs/research-agent-skills": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "nhost/nhost": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "nota-daw/nota": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "quodlibet/quodlibet": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "rattle-foundation/rattle": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "stablyai/orca": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "walidboulanouar/freefall": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        }
+      },
+      "history": {
+        "defensive-security": 0,
+        "fun": 492,
+        "general": 470,
+        "public-good": 0,
+        "science": 0
+      },
+      "limit": 3,
+      "pool": [
+        {
+          "participation_rank": 3,
+          "repo": "martian56/redcell",
+          "tasks": [
+            {
+              "minutes": [
+                45,
+                120
+              ],
+              "score": 41
+            },
+            {
+              "minutes": [
+                45,
+                120
+              ],
+              "score": 41
+            }
+          ],
+          "track": "general",
+          "trendshift": null
+        }
+      ],
+      "reasons": [
+        {
+          "deficit": -37080,
+          "minutes": 164,
+          "repo": "martian56/redcell",
+          "rule": "workload"
+        }
+      ],
+      "replacement": false,
+      "selected": [
+        "martian56/redcell"
+      ],
+      "skipped": {
+        "aeneasverif/aeneas": "No eligible issues",
+        "cerberauth/vulnapi": "Issue search incomplete",
+        "cog-creators/red-discordbot": "No eligible issues",
+        "fizzbee-io/fizzbee": "Issue search incomplete",
+        "future-agi/future-agi": "Issue search incomplete",
+        "goauthentik/authentik": "No eligible issues",
+        "heygen-com/hyperframes": "No eligible issues",
+        "kalarislabs/research-agent-skills": "Insufficient independent tasks",
+        "mxsm/rocketmq-rust": "Review capacity could not be verified",
+        "nhost/nhost": "No eligible issues",
+        "nota-daw/nota": "No eligible issues",
+        "quodlibet/quodlibet": "Insufficient independent tasks",
+        "rattle-foundation/rattle": "Review capacity could not be verified",
+        "stablyai/orca": "No eligible issues",
+        "walidboulanouar/freefall": "Issue search incomplete"
+      }
     }
   ],
   "shares": {

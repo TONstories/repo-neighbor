@@ -1,1 +1,142 @@
-[]
+[
+  {
+    "participation": [
+      {
+        "accepted": true,
+        "agent": "Claude Code",
+        "role": "co-author",
+        "url": "https://github.com/martian56/redcell/commit/49710fdbb1f5d4e4b28d49753e0072ba63e9f7b9"
+      }
+    ],
+    "participation_rank": 3,
+    "recent_approval": {
+      "pr": "https://github.com/martian56/redcell/pull/745",
+      "review": "https://github.com/martian56/redcell/pull/745#pullrequestreview-6523189585",
+      "submitted_at": "2026-12-27T19:03:58Z"
+    },
+    "repo": "martian56/redcell",
+    "review_limit": 3,
+    "stars": 545,
+    "tasks": [
+      {
+        "check_requirements": [],
+        "checks": [],
+        "evidence": [
+          "apps/web/src/components/ui/toast.tsx"
+        ],
+        "fit": "uncertain",
+        "issue_requirements": [],
+        "kind": "code",
+        "license": "MIT",
+        "minutes": [
+          45,
+          120
+        ],
+        "parent": null,
+        "participation": [
+          {
+            "accepted": true,
+            "agent": "Claude Code",
+            "role": "co-author",
+            "url": "https://github.com/martian56/redcell/commit/49710fdbb1f5d4e4b28d49753e0072ba63e9f7b9"
+          }
+        ],
+        "recent_approval": {
+          "pr": "https://github.com/martian56/redcell/pull/745",
+          "review": "https://github.com/martian56/redcell/pull/745#pullrequestreview-6523189585",
+          "submitted_at": "2026-12-27T19:03:58Z"
+        },
+        "repo": "martian56/redcell",
+        "scope": [
+          "apps/web/src/components/ui/toast.tsx",
+          "apps/web/src/styles/mobile.css"
+        ],
+        "score": 41,
+        "signals": [
+          "good first issue",
+          "help wanted"
+        ],
+        "stack": [
+          "TypeScript"
+        ],
+        "stack_source": "issue",
+        "stars": 545,
+        "submission_requirements": [],
+        "title": "Phone layout: toast messages cover the bottom navigation",
+        "trendshift": null,
+        "unknown": [
+          "Confirm AI and attribution policy, current ownership and actual scope.",
+          "Repository checks may target a different module. Locate the affected module with scan --path.",
+          "No check detected. Inspect CI or document the manual acceptance check."
+        ],
+        "updated": "2026-12-27T22:36:59Z",
+        "url": "https://github.com/martian56/redcell/issues/761"
+      },
+      {
+        "check_requirements": [],
+        "checks": [],
+        "evidence": [
+          "apps/web/src/components/ui/Dialog.tsx"
+        ],
+        "fit": "uncertain",
+        "issue_requirements": [],
+        "kind": "code",
+        "license": "MIT",
+        "minutes": [
+          45,
+          120
+        ],
+        "parent": null,
+        "participation": [
+          {
+            "accepted": true,
+            "agent": "Claude Code",
+            "role": "co-author",
+            "url": "https://github.com/martian56/redcell/commit/49710fdbb1f5d4e4b28d49753e0072ba63e9f7b9"
+          }
+        ],
+        "recent_approval": {
+          "pr": "https://github.com/martian56/redcell/pull/745",
+          "review": "https://github.com/martian56/redcell/pull/745#pullrequestreview-6523189585",
+          "submitted_at": "2026-12-27T19:03:58Z"
+        },
+        "repo": "martian56/redcell",
+        "scope": [
+          "apps/web/src/components/ui/Dialog.tsx"
+        ],
+        "score": 41,
+        "signals": [
+          "good first issue",
+          "help wanted"
+        ],
+        "stack": [
+          "TypeScript"
+        ],
+        "stack_source": "issue",
+        "stars": 545,
+        "submission_requirements": [],
+        "title": "Phone layout: the close button on dialogs is only 16 px",
+        "trendshift": null,
+        "unknown": [
+          "Confirm AI and attribution policy, current ownership and actual scope.",
+          "Repository checks may target a different module. Locate the affected module with scan --path.",
+          "No check detected. Inspect CI or document the manual acceptance check."
+        ],
+        "updated": "2026-12-27T22:36:58Z",
+        "url": "https://github.com/martian56/redcell/issues/766"
+      }
+    ],
+    "track": "general",
+    "trendshift": null,
+    "window": {
+      "complete": true,
+      "decisions": 31,
+      "decisions_complete": true,
+      "limit": 3,
+      "open": [
+        "https://github.com/martian56/redcell/pull/769"
+      ],
+      "open_complete": true
+    }
+  }
+]

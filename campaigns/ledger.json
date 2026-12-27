@@ -39,8 +39,12 @@
       "capacity": 3,
       "closed": true,
       "nominees": {},
-      "selected": [],
-      "tracks": {},
+      "selected": [
+        "martian56/redcell"
+      ],
+      "tracks": {
+        "martian56/redcell": "general"
+      },
       "votes": {}
     }
   },
