@@ -1693,6 +1693,159 @@
         "walidboulanouar/freefall": "Issue search incomplete",
         "wasp-lang/open-saas": "Issue search incomplete"
       }
+    },
+    {
+      "ballot": {
+        "nominees": {},
+        "votes": {}
+      },
+      "discovery": {
+        "cakeml/cakeml": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "finamp-app/finamp": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "fizzbee-io/fizzbee": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "future-agi/future-agi": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "global": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample",
+            "search_result_limit"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "goauthentik/authentik": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "heygen-com/hyperframes": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "hivecommons/hive": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "htkhiem/euphonica": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "juliareach/lazysets.jl": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "konflux-ci/konflux-ci": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "nextcloud/user_saml": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "stablyai/orca": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "supabase/auth": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "supersonic-app/supersonic": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "walidboulanouar/freefall": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        }
+      },
+      "history": {
+        "defensive-security": 0,
+        "fun": 492,
+        "general": 470,
+        "public-good": 0,
+        "science": 0
+      },
+      "limit": 3,
+      "pool": [],
+      "reasons": [],
+      "replacement": false,
+      "selected": [],
+      "skipped": {
+        "cakeml/cakeml": "Issue search incomplete",
+        "finamp-app/finamp": "Issue search incomplete",
+        "fizzbee-io/fizzbee": "Issue search incomplete",
+        "future-agi/future-agi": "Issue search incomplete",
+        "goauthentik/authentik": "No eligible issues",
+        "heygen-com/hyperframes": "No eligible issues",
+        "hivecommons/hive": "Review capacity could not be verified",
+        "htkhiem/euphonica": "No eligible issues",
+        "juliareach/lazysets.jl": "No eligible issues",
+        "konflux-ci/konflux-ci": "Insufficient independent tasks",
+        "nextcloud/user_saml": "No eligible issues",
+        "stablyai/orca": "No eligible issues",
+        "supabase/auth": "No eligible issues",
+        "supersonic-app/supersonic": "No eligible issues",
+        "walidboulanouar/freefall": "Issue search incomplete"
+      }
     }
   ],
   "shares": {
