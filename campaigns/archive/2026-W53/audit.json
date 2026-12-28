@@ -181,6 +181,197 @@
         "valen-team/open-skydive": "Insufficient independent tasks",
         "walidboulanouar/freefall": "Issue search incomplete"
       }
+    },
+    {
+      "ballot": {
+        "nominees": {},
+        "votes": {}
+      },
+      "discovery": {
+        "a-chacon/chaski-app": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "abey79/vpype": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "blixvip/html-anime": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "fastrepl/anarlog": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "fstarlang/fstar": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "global": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample",
+            "search_result_limit"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "heygen-com/hyperframes": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "invoke-ai/invokeai": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "kalarislabs/research-agent-skills": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "kalbra/noreel": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "leanprover-community/physlib": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "ohs-foundation/fhir-data-pipes": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "oras-project/oras-go": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "rattle-foundation/rattle": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "stablyai/orca": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "stanfordspezi/spezi": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "super-productivity/super-productivity": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample",
+            "search_result_limit"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "thesysdev/openui": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "tutao/tutanota": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "walidboulanouar/freefall": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        }
+      },
+      "history": {
+        "defensive-security": 0,
+        "fun": 0,
+        "general": 164,
+        "public-good": 0,
+        "science": 0
+      },
+      "limit": 2,
+      "pool": [],
+      "reasons": [],
+      "replacement": false,
+      "selected": [],
+      "skipped": {
+        "a-chacon/chaski-app": "No published contribution rules or verified maintainer proposal",
+        "abey79/vpype": "No eligible issues",
+        "blixvip/html-anime": "Issue search incomplete",
+        "fastrepl/anarlog": "No eligible issues",
+        "fstarlang/fstar": "No eligible issues",
+        "helalaou/aerotizen": "Insufficient independent tasks",
+        "heygen-com/hyperframes": "No eligible issues",
+        "hivecommons/hive": "Review capacity could not be verified",
+        "invoke-ai/invokeai": "No published contribution rules or verified maintainer proposal",
+        "kalarislabs/research-agent-skills": "No review capacity",
+        "kalbra/noreel": "No eligible issues",
+        "leanprover-community/physlib": "No review capacity",
+        "ohs-foundation/fhir-data-pipes": "No eligible issues",
+        "oras-project/oras-go": "No published contribution rules or verified maintainer proposal",
+        "rattle-foundation/rattle": "Review capacity could not be verified",
+        "stablyai/orca": "No eligible issues",
+        "stanfordspezi/spezi": "Issue search incomplete",
+        "super-productivity/super-productivity": "Insufficient independent tasks",
+        "thesysdev/openui": "Issue search incomplete",
+        "tutao/tutanota": "No eligible issues",
+        "walidboulanouar/freefall": "Issue search incomplete"
+      }
     }
   ],
   "shares": {
