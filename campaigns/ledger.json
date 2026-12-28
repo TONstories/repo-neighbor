@@ -46,6 +46,14 @@
         "martian56/redcell": "general"
       },
       "votes": {}
+    },
+    "2026-W53": {
+      "capacity": 2,
+      "closed": true,
+      "nominees": {},
+      "selected": [],
+      "tracks": {},
+      "votes": {}
     }
   },
   "mobile": [],
