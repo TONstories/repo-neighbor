@@ -1049,6 +1049,176 @@
         "thesysdev/openui": "Issue search incomplete",
         "walidboulanouar/freefall": "Issue search incomplete"
       }
+    },
+    {
+      "ballot": {
+        "nominees": {},
+        "votes": {}
+      },
+      "discovery": {
+        "abey79/vpype": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "blixvip/html-anime": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "cakeml/cakeml": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "ente/ente": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "fastrepl/anarlog": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "fournarin/claymation": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "global": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample",
+            "search_result_limit"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "invoke-ai/invokeai": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "kalbra/noreel": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "leanprover-community/physlib": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "ohs-foundation/fhir-data-pipes": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "rattle-foundation/rattle": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "stablyai/orca": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "stanfordspezi/spezi": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "super-productivity/super-productivity": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample",
+            "search_result_limit"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "thesysdev/openui": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "walidboulanouar/freefall": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        }
+      },
+      "history": {
+        "defensive-security": 0,
+        "fun": 0,
+        "general": 164,
+        "public-good": 0,
+        "science": 0
+      },
+      "limit": 2,
+      "pool": [],
+      "reasons": [],
+      "replacement": false,
+      "selected": [],
+      "skipped": {
+        "abey79/vpype": "No eligible issues",
+        "blixvip/html-anime": "Issue search incomplete",
+        "cakeml/cakeml": "Issue search incomplete",
+        "ente/ente": "Insufficient independent tasks",
+        "fastrepl/anarlog": "No eligible issues",
+        "fournarin/claymation": "Issue search incomplete",
+        "hivecommons/hive": "Review capacity could not be verified",
+        "invoke-ai/invokeai": "No published contribution rules or verified maintainer proposal",
+        "kalbra/noreel": "No eligible issues",
+        "leanprover-community/physlib": "No review capacity",
+        "ohs-foundation/fhir-data-pipes": "No eligible issues",
+        "rattle-foundation/rattle": "Review capacity could not be verified",
+        "stablyai/orca": "No eligible issues",
+        "stanfordspezi/spezi": "Issue search incomplete",
+        "super-productivity/super-productivity": "Insufficient independent tasks",
+        "thesysdev/openui": "Issue search incomplete",
+        "walidboulanouar/freefall": "Issue search incomplete"
+      }
     }
   ],
   "shares": {
