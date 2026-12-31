@@ -1,5 +1,6 @@
 {
   "claims": [],
+  "desk_unavailable": true,
   "elections": {
     "2026-W47": {
       "capacity": 3,
@@ -57,5 +58,6 @@
     }
   },
   "mobile": [],
+  "mobile_stale": true,
   "receipts": {}
 }
