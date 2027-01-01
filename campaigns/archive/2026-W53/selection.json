@@ -1,1 +1,378 @@
-[]
+[
+  {
+    "participation": [
+      {
+        "accepted": true,
+        "agent": "Claude Code",
+        "role": "co-author",
+        "url": "https://github.com/brunnojob/cifuse/commit/cbe358c2ef09d946129131f75ef74cef082e8108"
+      },
+      {
+        "accepted": false,
+        "actor": "brunnojob",
+        "agent": "Codex",
+        "app": "ChatGPT Codex Connector",
+        "association": "OWNER",
+        "role": "issue-author",
+        "url": "https://github.com/brunnojob/cifuse/issues/9"
+      }
+    ],
+    "participation_rank": 4,
+    "recent_approval": {
+      "pr": "https://github.com/brunnojob/cifuse/pull/126",
+      "review": "https://github.com/brunnojob/cifuse/pull/126#pullrequestreview-6554583316",
+      "submitted_at": "2026-12-30T02:54:27Z"
+    },
+    "repo": "brunnojob/cifuse",
+    "review_limit": 3,
+    "stars": 504,
+    "tasks": [
+      {
+        "check_requirements": [],
+        "checks": [
+          "npm test (README.md)",
+          "npm test (package.json)"
+        ],
+        "evidence": [
+          "Elixir"
+        ],
+        "fit": "fits",
+        "issue_requirements": [],
+        "kind": "code",
+        "license": "MIT",
+        "minutes": [
+          45,
+          120
+        ],
+        "parent": null,
+        "participation": [
+          {
+            "accepted": true,
+            "agent": "Claude Code",
+            "role": "co-author",
+            "url": "https://github.com/brunnojob/cifuse/commit/cbe358c2ef09d946129131f75ef74cef082e8108"
+          },
+          {
+            "accepted": false,
+            "actor": "brunnojob",
+            "agent": "Codex",
+            "app": "ChatGPT Codex Connector",
+            "association": "OWNER",
+            "role": "issue-author",
+            "url": "https://github.com/brunnojob/cifuse/issues/9"
+          }
+        ],
+        "recent_approval": {
+          "pr": "https://github.com/brunnojob/cifuse/pull/126",
+          "review": "https://github.com/brunnojob/cifuse/pull/126#pullrequestreview-6554583316",
+          "submitted_at": "2026-12-30T02:54:27Z"
+        },
+        "repo": "brunnojob/cifuse",
+        "scope": [],
+        "score": 84,
+        "signals": [
+          "good first issue"
+        ],
+        "stack": [
+          "Elixir"
+        ],
+        "stack_source": "issue",
+        "stars": 504,
+        "submission_requirements": [],
+        "title": "feat(parser): add Elixir Mix / ExUnit failure grouping",
+        "trendshift": null,
+        "unknown": [
+          "Confirm AI and attribution policy, current ownership and actual scope.",
+          "Detected checks are unrun; verify their prerequisites locally."
+        ],
+        "updated": "2027-01-01T07:37:24Z",
+        "url": "https://github.com/brunnojob/cifuse/issues/171"
+      },
+      {
+        "check_requirements": [],
+        "checks": [
+          "npm test (README.md)",
+          "npm test (package.json)"
+        ],
+        "evidence": [
+          "Dart",
+          "JavaScript"
+        ],
+        "fit": "fits",
+        "issue_requirements": [],
+        "kind": "tests",
+        "license": "MIT",
+        "minutes": [
+          30,
+          90
+        ],
+        "parent": null,
+        "participation": [
+          {
+            "accepted": true,
+            "agent": "Claude Code",
+            "role": "co-author",
+            "url": "https://github.com/brunnojob/cifuse/commit/cbe358c2ef09d946129131f75ef74cef082e8108"
+          },
+          {
+            "accepted": false,
+            "actor": "brunnojob",
+            "agent": "Codex",
+            "app": "ChatGPT Codex Connector",
+            "association": "OWNER",
+            "role": "issue-author",
+            "url": "https://github.com/brunnojob/cifuse/issues/9"
+          }
+        ],
+        "recent_approval": {
+          "pr": "https://github.com/brunnojob/cifuse/pull/126",
+          "review": "https://github.com/brunnojob/cifuse/pull/126#pullrequestreview-6554583316",
+          "submitted_at": "2026-12-30T02:54:27Z"
+        },
+        "repo": "brunnojob/cifuse",
+        "scope": [],
+        "score": 84,
+        "signals": [
+          "good first issue"
+        ],
+        "stack": [
+          "Dart",
+          "JavaScript"
+        ],
+        "stack_source": "issue",
+        "stars": 504,
+        "submission_requirements": [],
+        "title": "feat(parser): add Dart / Flutter test and analyzer error grouping",
+        "trendshift": null,
+        "unknown": [
+          "Confirm AI and attribution policy, current ownership and actual scope.",
+          "Detected checks are unrun; verify their prerequisites locally."
+        ],
+        "updated": "2027-01-01T07:37:26Z",
+        "url": "https://github.com/brunnojob/cifuse/issues/172"
+      },
+      {
+        "check_requirements": [],
+        "checks": [
+          "npm test (README.md)",
+          "npm test (package.json)"
+        ],
+        "evidence": [],
+        "fit": "fits",
+        "issue_requirements": [],
+        "kind": "code",
+        "license": "MIT",
+        "minutes": [
+          45,
+          120
+        ],
+        "parent": null,
+        "participation": [
+          {
+            "accepted": true,
+            "agent": "Claude Code",
+            "role": "co-author",
+            "url": "https://github.com/brunnojob/cifuse/commit/cbe358c2ef09d946129131f75ef74cef082e8108"
+          },
+          {
+            "accepted": false,
+            "actor": "brunnojob",
+            "agent": "Codex",
+            "app": "ChatGPT Codex Connector",
+            "association": "OWNER",
+            "role": "issue-author",
+            "url": "https://github.com/brunnojob/cifuse/issues/9"
+          }
+        ],
+        "recent_approval": {
+          "pr": "https://github.com/brunnojob/cifuse/pull/126",
+          "review": "https://github.com/brunnojob/cifuse/pull/126#pullrequestreview-6554583316",
+          "submitted_at": "2026-12-30T02:54:27Z"
+        },
+        "repo": "brunnojob/cifuse",
+        "scope": [],
+        "score": 74,
+        "signals": [
+          "good first issue"
+        ],
+        "stack": [
+          "JavaScript"
+        ],
+        "stack_source": "repository only",
+        "stars": 504,
+        "submission_requirements": [],
+        "title": "feat(parser): add Ansible playbook and task failure diagnostics",
+        "trendshift": null,
+        "unknown": [
+          "Confirm AI and attribution policy, current ownership and actual scope.",
+          "Detected checks are unrun; verify their prerequisites locally.",
+          "Issue stack inferred from repository files."
+        ],
+        "updated": "2027-01-01T07:37:29Z",
+        "url": "https://github.com/brunnojob/cifuse/issues/173"
+      }
+    ],
+    "track": "general",
+    "trendshift": null,
+    "window": {
+      "complete": true,
+      "decisions": 74,
+      "decisions_complete": true,
+      "limit": 3,
+      "open": [],
+      "open_complete": true
+    }
+  },
+  {
+    "participation": [
+      {
+        "accepted": true,
+        "agent": "Claude Code",
+        "role": "co-author",
+        "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/commit/15c049d6f5e2301575e4a92a8b9911f82d61044e"
+      }
+    ],
+    "participation_rank": 3,
+    "recent_approval": {
+      "pr": "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/405",
+      "review": "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/405#pullrequestreview-6572988482",
+      "submitted_at": "2026-12-31T10:16:11Z"
+    },
+    "repo": "physicsdolphin/nv-uefi-unlocker",
+    "review_limit": 3,
+    "stars": 8123,
+    "tasks": [
+      {
+        "check_requirements": [],
+        "checks": [
+          "cargo test --manifest-path tools/falcgen/Cargo.toml (CONTRIBUTING.md)",
+          "cargo test --manifest-path tools/pe-sbat/Cargo.toml (CONTRIBUTING.md)"
+        ],
+        "evidence": [],
+        "fit": "uncertain",
+        "issue_requirements": [],
+        "kind": "code",
+        "license": "GPL-2.0",
+        "minutes": [
+          45,
+          120
+        ],
+        "parent": null,
+        "participation": [
+          {
+            "accepted": true,
+            "agent": "Claude Code",
+            "role": "co-author",
+            "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/commit/15c049d6f5e2301575e4a92a8b9911f82d61044e"
+          }
+        ],
+        "recent_approval": {
+          "pr": "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/405",
+          "review": "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/405#pullrequestreview-6572988482",
+          "submitted_at": "2026-12-31T10:16:11Z"
+        },
+        "repo": "physicsdolphin/nv-uefi-unlocker",
+        "scope": [
+          "github.com/cyhu9527/y9000p-nv-unlocker-evidence/releases/download/v1/payload-2026-11-06.zip"
+        ],
+        "score": 39,
+        "signals": [
+          "good first issue"
+        ],
+        "stack": [
+          "Rust"
+        ],
+        "stack_source": "repository only",
+        "stars": 8123,
+        "submission_requirements": [],
+        "title": "[2757] Lenovo Legion Y9000P IRX8H: logo 硬挂死当且仅当同 boot 跑过 FLR/scrub（dGPU-only 与 hybrid 皆然）；ESC 中止 / readonly 总能启动 —— 九格矩阵 + replay 无罪 + ACPI dump",
+        "trendshift": {
+          "source": "https://trendshift.io/",
+          "url": "https://trendshift.io/repositories/322431"
+        },
+        "unknown": [
+          "Confirm AI and attribution policy, current ownership and actual scope.",
+          "Only recent comments were checked; review the full discussion for claims.",
+          "Repository checks may target a different module. Locate the affected module with scan --path.",
+          "Detected checks are unrun; verify their prerequisites locally.",
+          "Issue stack inferred from repository files."
+        ],
+        "updated": "2026-12-07T16:53:04Z",
+        "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/198"
+      },
+      {
+        "check_requirements": [],
+        "checks": [
+          "cargo test --manifest-path tools/falcgen/Cargo.toml (CONTRIBUTING.md)",
+          "cargo test --manifest-path tools/pe-sbat/Cargo.toml (CONTRIBUTING.md)"
+        ],
+        "evidence": [],
+        "fit": "investigate",
+        "issue_requirements": [],
+        "kind": "docs",
+        "license": "GPL-2.0",
+        "minutes": null,
+        "parent": null,
+        "participation": [
+          {
+            "accepted": true,
+            "agent": "Claude Code",
+            "role": "co-author",
+            "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/commit/15c049d6f5e2301575e4a92a8b9911f82d61044e"
+          }
+        ],
+        "recent_approval": {
+          "pr": "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/405",
+          "review": "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/405#pullrequestreview-6572988482",
+          "submitted_at": "2026-12-31T10:16:11Z"
+        },
+        "repo": "physicsdolphin/nv-uefi-unlocker",
+        "scope": [
+          "github.com/user-attachments/files/36119611/setup-var-before.zip",
+          "github.com/user-attachments/files/36119612/loader-full.log"
+        ],
+        "score": 13,
+        "signals": [
+          "documentation",
+          "good first issue"
+        ],
+        "stack": [
+          "Rust"
+        ],
+        "stack_source": "repository only",
+        "stars": 8123,
+        "submission_requirements": [],
+        "title": "[报告] RTX 3080 Ti Laptop (10de:2460, GA104S) / 联想拯救者 Y9000K 2022 82TD：EFI 事务全绿，但 Windows 启动 10 秒内被复位回锁（混合模式）",
+        "trendshift": {
+          "source": "https://trendshift.io/",
+          "url": "https://trendshift.io/repositories/322431"
+        },
+        "unknown": [
+          "Confirm AI and attribution policy, current ownership and actual scope.",
+          "Only recent comments were checked; review the full discussion for claims.",
+          "Repository checks may target a different module. Locate the affected module with scan --path.",
+          "Detected checks are unrun; verify their prerequisites locally.",
+          "Issue stack inferred from repository files."
+        ],
+        "updated": "2026-12-25T18:29:37Z",
+        "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/331"
+      }
+    ],
+    "track": "general",
+    "trendshift": {
+      "source": "https://trendshift.io/",
+      "url": "https://trendshift.io/repositories/322431"
+    },
+    "window": {
+      "complete": true,
+      "decisions": 28,
+      "decisions_complete": true,
+      "limit": 3,
+      "open": [
+        "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/479",
+        "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/531"
+      ],
+      "open_complete": true
+    }
+  }
+]

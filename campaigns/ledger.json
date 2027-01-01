@@ -52,8 +52,14 @@
       "capacity": 2,
       "closed": true,
       "nominees": {},
-      "selected": [],
-      "tracks": {},
+      "selected": [
+        "brunnojob/cifuse",
+        "physicsdolphin/nv-uefi-unlocker"
+      ],
+      "tracks": {
+        "brunnojob/cifuse": "general",
+        "physicsdolphin/nv-uefi-unlocker": "general"
+      },
       "votes": {}
     }
   },

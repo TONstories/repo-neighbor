@@ -1592,6 +1592,246 @@
         "walidboulanouar/freefall": "Issue search incomplete",
         "xybrid-ai/xybrid": "Issue search incomplete"
       }
+    },
+    {
+      "ballot": {
+        "nominees": {},
+        "votes": {}
+      },
+      "discovery": {
+        "abey79/vpype": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "blixvip/html-anime": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "cakeml/cakeml": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "colombo-77/trapman": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "fastrepl/anarlog": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "fstarlang/fstar": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "global": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample",
+            "search_result_limit"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "invoke-ai/invokeai": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "kalbra/noreel": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "ohs-foundation/fhir-data-pipes": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "physicsdolphin/nv-uefi-unlocker": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "rattle-foundation/rattle": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "stablyai/orca": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "stackshy/cloudemu": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample",
+            "search_result_limit"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "stanfordspezi/spezi": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "super-productivity/super-productivity": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample",
+            "search_result_limit"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "usemoss/moss": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "walletbeat/walletbeat": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        }
+      },
+      "history": {
+        "defensive-security": 0,
+        "fun": 0,
+        "general": 164,
+        "public-good": 0,
+        "science": 0
+      },
+      "limit": 2,
+      "pool": [
+        {
+          "participation_rank": 4,
+          "repo": "brunnojob/cifuse",
+          "tasks": [
+            {
+              "minutes": [
+                45,
+                120
+              ],
+              "score": 84
+            },
+            {
+              "minutes": [
+                30,
+                90
+              ],
+              "score": 84
+            },
+            {
+              "minutes": [
+                45,
+                120
+              ],
+              "score": 74
+            }
+          ],
+          "track": "general",
+          "trendshift": null
+        },
+        {
+          "participation_rank": 3,
+          "repo": "physicsdolphin/nv-uefi-unlocker",
+          "tasks": [
+            {
+              "minutes": [
+                45,
+                120
+              ],
+              "score": 39
+            },
+            {
+              "minutes": null,
+              "score": 13
+            }
+          ],
+          "track": "general",
+          "trendshift": {
+            "source": "https://trendshift.io/",
+            "url": "https://trendshift.io/repositories/322431"
+          }
+        }
+      ],
+      "reasons": [
+        {
+          "deficit": -14460,
+          "minutes": 224,
+          "repo": "brunnojob/cifuse",
+          "rule": "workload"
+        },
+        {
+          "deficit": -34620,
+          "minutes": 112,
+          "repo": "physicsdolphin/nv-uefi-unlocker",
+          "rule": "workload"
+        }
+      ],
+      "replacement": false,
+      "selected": [
+        "brunnojob/cifuse",
+        "physicsdolphin/nv-uefi-unlocker"
+      ],
+      "skipped": {
+        "abey79/vpype": "No eligible issues",
+        "blixvip/html-anime": "Issue search incomplete",
+        "cakeml/cakeml": "Issue search incomplete",
+        "colombo-77/trapman": "Issue search incomplete",
+        "fastrepl/anarlog": "No eligible issues",
+        "fstarlang/fstar": "No eligible issues",
+        "invoke-ai/invokeai": "No published contribution rules or verified maintainer proposal",
+        "kalbra/noreel": "No eligible issues",
+        "ohs-foundation/fhir-data-pipes": "No eligible issues",
+        "rattle-foundation/rattle": "Review capacity could not be verified",
+        "stablyai/orca": "No eligible issues",
+        "stackshy/cloudemu": "Review capacity could not be verified",
+        "stanfordspezi/spezi": "Issue search incomplete",
+        "super-productivity/super-productivity": "Insufficient independent tasks",
+        "usemoss/moss": "Issue search incomplete",
+        "walletbeat/walletbeat": "No eligible issues"
+      }
     }
   ],
   "shares": {
