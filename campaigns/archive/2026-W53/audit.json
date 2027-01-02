@@ -2150,6 +2150,160 @@
         "usemoss/moss": "Issue search incomplete",
         "xhtoken/spark-ace-harness": "Insufficient independent tasks"
       }
+    },
+    {
+      "ballot": {
+        "nominees": {},
+        "votes": {}
+      },
+      "discovery": {
+        "abey79/vpype": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "blixvip/html-anime": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "colombo-77/trapman": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "fastrepl/anarlog": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "fstarlang/fstar": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "global": {
+          "api_errors": {},
+          "coverage_limits": [
+            "approval_search_limit",
+            "participation_sample",
+            "search_result_limit"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "invoke-ai/invokeai": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "kalbra/noreel": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "leanprover-community/physlib": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "ohs-foundation/fhir-data-pipes": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "openindo/openindo.com": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "rattle-foundation/rattle": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "rustxng/rustxng": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "simonoppowa/opennutritracker": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        },
+        "stablyai/orca": {
+          "api_errors": {},
+          "coverage_limits": [],
+          "queries_completed": 2,
+          "search_status": "empty"
+        },
+        "stanfordspezi/spezi": {
+          "api_errors": {},
+          "coverage_limits": [
+            "participation_sample"
+          ],
+          "queries_completed": 2,
+          "search_status": "partial"
+        }
+      },
+      "history": {
+        "defensive-security": 0,
+        "fun": 0,
+        "general": 500,
+        "public-good": 0,
+        "science": 0
+      },
+      "limit": 2,
+      "pool": [],
+      "reasons": [],
+      "replacement": true,
+      "selected": [],
+      "skipped": {
+        "abey79/vpype": "No eligible issues",
+        "blixvip/html-anime": "Issue search incomplete",
+        "colombo-77/trapman": "Issue search incomplete",
+        "fastrepl/anarlog": "No eligible issues",
+        "fstarlang/fstar": "No eligible issues",
+        "invoke-ai/invokeai": "No published contribution rules or verified maintainer proposal",
+        "kalbra/noreel": "No eligible issues",
+        "leanprover-community/physlib": "No review capacity",
+        "ohs-foundation/fhir-data-pipes": "No eligible issues",
+        "openindo/openindo.com": "Issue search incomplete",
+        "rattle-foundation/rattle": "Review capacity could not be verified",
+        "rustxng/rustxng": "No eligible issues",
+        "sciml/methodoflines.jl": "No published contribution rules or verified maintainer proposal",
+        "simonoppowa/opennutritracker": "Issue search incomplete",
+        "stablyai/orca": "No eligible issues",
+        "stanfordspezi/spezi": "Issue search incomplete"
+      }
     }
   ],
   "shares": {
