@@ -1,1 +1,129 @@
-[]
+[
+  {
+    "participation": [
+      {
+        "accepted": true,
+        "agent": "Claude Code",
+        "role": "co-author",
+        "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/commit/833f3fac1aec72b5d6f535ee0debabac3304cec0"
+      }
+    ],
+    "participation_rank": 3,
+    "recent_approval": {
+      "pr": "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/658",
+      "review": "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/658#pullrequestreview-6588208728",
+      "submitted_at": "2027-01-02T05:07:00Z"
+    },
+    "repo": "physicsdolphin/nv-uefi-unlocker",
+    "review_limit": 3,
+    "stars": 10020,
+    "tasks": [
+      {
+        "check_requirements": [],
+        "checks": [
+          "cargo test --manifest-path tools/falcgen/Cargo.toml (CONTRIBUTING.md)",
+          "cargo test --manifest-path tools/pe-sbat/Cargo.toml (CONTRIBUTING.md)"
+        ],
+        "evidence": [],
+        "fit": "uncertain",
+        "issue_requirements": [],
+        "kind": "code",
+        "license": "GPL-2.0",
+        "minutes": [
+          45,
+          120
+        ],
+        "parent": null,
+        "repo": "physicsdolphin/nv-uefi-unlocker",
+        "scope": [
+          "github.com/cyhu9527/y9000p-nv-unlocker-evidence/releases/download/v1/payload-2026-11-06.zip"
+        ],
+        "score": 39,
+        "signals": [
+          "good first issue"
+        ],
+        "stack": [
+          "Rust"
+        ],
+        "stack_source": "repository only",
+        "stars": 10020,
+        "submission_requirements": [],
+        "title": "[2757] Lenovo Legion Y9000P IRX8H: logo 硬挂死当且仅当同 boot 跑过 FLR/scrub（dGPU-only 与 hybrid 皆然）；ESC 中止 / readonly 总能启动 —— 九格矩阵 + replay 无罪 + ACPI dump",
+        "unknown": [
+          "Confirm AI and attribution policy, current ownership and actual scope.",
+          "Only recent comments were checked; review the full discussion for claims.",
+          "Repository checks may target a different module. Locate the affected module with scan --path.",
+          "Detected checks are unrun; verify their prerequisites locally.",
+          "Issue stack inferred from repository files."
+        ],
+        "updated": "2026-12-07T16:53:04Z",
+        "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/198"
+      },
+      {
+        "check_requirements": [],
+        "checks": [
+          "cargo test --manifest-path tools/falcgen/Cargo.toml (CONTRIBUTING.md)",
+          "cargo test --manifest-path tools/pe-sbat/Cargo.toml (CONTRIBUTING.md)"
+        ],
+        "evidence": [],
+        "fit": "investigate",
+        "issue_requirements": [],
+        "kind": "docs",
+        "license": "GPL-2.0",
+        "minutes": null,
+        "parent": null,
+        "repo": "physicsdolphin/nv-uefi-unlocker",
+        "scope": [
+          "github.com/user-attachments/files/36119611/setup-var-before.zip",
+          "github.com/user-attachments/files/36119612/loader-full.log"
+        ],
+        "score": 13,
+        "signals": [
+          "documentation",
+          "good first issue"
+        ],
+        "stack": [
+          "Rust"
+        ],
+        "stack_source": "repository only",
+        "stars": 10020,
+        "submission_requirements": [],
+        "title": "[报告] RTX 3080 Ti Laptop (10de:2460, GA104S) / 联想拯救者 Y9000K 2022 82TD：EFI 事务全绿，但 Windows 启动 10 秒内被复位回锁（混合模式）",
+        "unknown": [
+          "Confirm AI and attribution policy, current ownership and actual scope.",
+          "Only recent comments were checked; review the full discussion for claims.",
+          "Repository checks may target a different module. Locate the affected module with scan --path.",
+          "Detected checks are unrun; verify their prerequisites locally.",
+          "Issue stack inferred from repository files."
+        ],
+        "updated": "2026-12-25T18:29:37Z",
+        "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/331"
+      }
+    ],
+    "track": "general",
+    "trendshift": {
+      "source": "https://trendshift.io/",
+      "url": "https://trendshift.io/repositories/322431"
+    },
+    "window": {
+      "complete": true,
+      "decisions": 64,
+      "decisions_complete": true,
+      "limit": 3,
+      "open": [
+        "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/479",
+        "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/649",
+        "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/655",
+        "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/662",
+        "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/663",
+        "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/664",
+        "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/665",
+        "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/666",
+        "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/667",
+        "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/668",
+        "https://github.com/physicsdolphin/nv-uefi-unlocker/pull/669"
+      ],
+      "open_complete": true
+    }
+  }
+]
